@@ -80,6 +80,7 @@ export interface AppointmentItem {
   patientName: string;
   phone: string;
   email: string;
+  doctor?: string;
   preferredDate: string;
   preferredTime: string;
   reason?: string;
@@ -93,6 +94,7 @@ export interface AppointmentItem {
 export interface ClinicSiteData {
   clinicName: { fr: string; en: string };
   doctorName: string;
+  availableDoctors?: string[];
   specialty: { fr: string; en: string };
   phone: string;
   whatsappNumber: string;
@@ -114,12 +116,23 @@ export interface ClinicSiteData {
   landmarks: LandmarkItem[];
 }
 
+export const DEFAULT_DOCTORS: string[] = [
+  'Dr Annick TCHAM',
+  'DR MICHEL NLEND',
+  'DR ALEX LEFANG',
+];
+
 export const INITIAL_CLINIC_DATA: ClinicSiteData = {
   clinicName: {
     fr: 'Cabinet Médical de Cardiologie Paris 16',
     en: 'Paris 16 Cardiology Medical Practice',
   },
   doctorName: 'Dr Annick TCHAM',
+  availableDoctors: [
+    'Dr Annick TCHAM',
+    'DR MICHEL NLEND',
+    'DR ALEX LEFANG',
+  ],
   specialty: {
     fr: 'Cardiologue',
     en: 'Specialist Cardiologist',
@@ -160,7 +173,7 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     en: 'It specifically offers continuous monitoring of hypertension, heart rhythm disorders, heart failure, specialized sleep apnea screening, as well as systematic corporate medical check-ups and targeted cardiovascular screening campaigns.',
   },
   logoUrl: '/assets/branding/logo-paris16.png',
-  doctorPortraitUrl: '/assets/branding/dr-annick-tcham.png',
+  doctorPortraitUrl: '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg',
 
   explorations: [
     {

@@ -131,8 +131,18 @@ export default function App() {
   const [expandedPathologyId, setExpandedPathologyId] = useState<string | null>('hta');
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>('ecg');
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
+  const [section2ImageTab, setSection2ImageTab] = useState<'sign' | 'suite'>('sign');
+  const [stressViewBike, setStressViewBike] = useState(false);
 
   // Inline Strategic Appointment Section state (Section 9)
+  const doctorOptions =
+    siteData.availableDoctors && siteData.availableDoctors.length > 0
+      ? siteData.availableDoctors
+      : ['Dr Annick TCHAM', 'DR MICHEL NLEND', 'DR ALEX LEFANG'];
+
+  const [inlineDoctor, setInlineDoctor] = useState(
+    doctorOptions[0] || 'Dr Annick TCHAM'
+  );
   const [inlineName, setInlineName] = useState('');
   const [inlinePhone, setInlinePhone] = useState('');
   const [inlineEmail, setInlineEmail] = useState('');
@@ -448,6 +458,7 @@ export default function App() {
           patientName: inlineName.trim(),
           phone: inlinePhone.trim(),
           email: inlineEmail.trim(),
+          doctor: inlineDoctor,
           preferredDate: inlineDate,
           preferredTime: inlineTime,
           reason: inlineUrgent ? 'Consultation Urgente' : 'Consultation Planifiée',
@@ -463,6 +474,7 @@ export default function App() {
             patientName: inlineName.trim(),
             phone: inlinePhone.trim(),
             email: inlineEmail.trim(),
+            doctor: inlineDoctor,
             preferredDate: inlineDate,
             preferredTime: inlineTime,
             reason: inlineUrgent ? 'Consultation Urgente' : 'Consultation Planifiée',
@@ -489,8 +501,8 @@ export default function App() {
 
       setInlineSuccess(
         lang === 'fr'
-          ? `Rendez-vous enregistré avec succès pour ${inlineName} le ${inlineDate} ! Le secrétariat du ${siteData.doctorName} vous confirmera l’horaire au +237 693 44 78 10.`
-          : `Appointment successfully registered for ${inlineName} on ${inlineDate}! ${siteData.doctorName}'s team will confirm with you at +237 693 44 78 10.`
+          ? `Rendez-vous enregistré avec succès pour ${inlineName} le ${inlineDate} avec ${inlineDoctor} ! Le secrétariat vous confirmera l’horaire au +237 693 44 78 10.`
+          : `Appointment successfully registered for ${inlineName} on ${inlineDate} with ${inlineDoctor}! Our clinic team will confirm with you at +237 693 44 78 10.`
       );
       setInlineName('');
       setInlinePhone('');
@@ -503,6 +515,7 @@ export default function App() {
           patientName: inlineName.trim(),
           phone: inlinePhone.trim(),
           email: inlineEmail.trim(),
+          doctor: inlineDoctor,
           preferredDate: inlineDate,
           preferredTime: inlineTime,
           reason: inlineUrgent ? 'Consultation Urgente' : 'Consultation Planifiée',
@@ -518,8 +531,8 @@ export default function App() {
       }
       setInlineSuccess(
         lang === 'fr'
-          ? `Rendez-vous pré-enregistré pour ${inlineName} ! Vous pouvez également finaliser par WhatsApp au +237 693 44 78 10.`
-          : `Appointment recorded for ${inlineName}! You can also finalize via WhatsApp at +237 693 44 78 10.`
+          ? `Rendez-vous pré-enregistré pour ${inlineName} avec ${inlineDoctor} ! Vous pouvez également finaliser par WhatsApp au +237 693 44 78 10.`
+          : `Appointment recorded for ${inlineName} with ${inlineDoctor}! You can also finalize via WhatsApp at +237 693 44 78 10.`
       );
       setInlineName('');
       setInlinePhone('');
@@ -926,14 +939,14 @@ export default function App() {
             {/* Background Image with Continuous Zoom Animation (Ken Burns) */}
             <div className="absolute inset-0 overflow-hidden z-0">
               <img
-                src={siteData.doctorPortraitUrl}
-                alt={`${siteData.doctorName} - ${siteData.clinicName[lang]}`}
+                src="/assets/images/salle_attente_accueil_paris16.jpg"
+                alt={`${siteData.clinicName[lang]} — Bonapriso, Douala`}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center sm:object-[center_20%] animate-hero-zoom"
+                className="w-full h-full object-cover object-center animate-hero-zoom"
               />
-              {/* Semi-transparent dark overlay calibrated so background portrait remains clearly visible */}
-              <div className="absolute inset-0 bg-slate-950/60" />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/30" />
+              {/* Semi-transparent dark overlay calibrated so background photo remains clearly visible */}
+              <div className="absolute inset-0 bg-slate-950/65" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/35" />
             </div>
 
             {/* Foreground Hero Content — Extra bottom padding so bottom wave never overlaps text */}
@@ -1118,7 +1131,7 @@ export default function App() {
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
             <div className="bg-white rounded-3xl p-5 sm:p-10 lg:p-12 section-hover-border">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                {/* Doctor Portrait with Clip Reveal & Clean Editorial Caption Footer */}
+                {/* Clinic / Facility Portrait with Clip Reveal & Clean Editorial Caption Footer */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1126,23 +1139,104 @@ export default function App() {
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                   className="lg:col-span-5"
                 >
-                  <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white group">
-                    <div className="overflow-hidden h-[340px] sm:h-[410px] bg-slate-100">
+                  <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white group flex flex-col">
+                    <div className="overflow-hidden h-[340px] sm:h-[420px] bg-slate-100 relative">
                       <img
-                        src={siteData.doctorPortraitUrl}
-                        alt={siteData.doctorName}
+                        src={
+                          section2ImageTab === 'sign'
+                            ? '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg'
+                            : '/assets/images/plateau_technique_epreuve_effort_ecg.jpg'
+                        }
+                        alt={
+                          section2ImageTab === 'sign'
+                            ? 'Cabinet Médical de Cardiologie Paris 16 — Enseigne Officielle Bonapriso'
+                            : 'Plateau Technique & Salle d’Épreuve d’Effort — Cabinet Paris 16'
+                        }
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-center transition-all duration-700 group-hover:scale-105"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none" />
+
+                      {/* Top Badges / View Toggle Buttons */}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                        <span className="px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[10px] font-bold border border-white/20 shadow-xs">
+                          {section2ImageTab === 'sign'
+                            ? (lang === 'fr' ? 'Enseigne Officielle' : 'Official Clinic Sign')
+                            : (lang === 'fr' ? 'Salle d’Examens' : 'Exam Suite')}
+                        </span>
+                        <div className="flex items-center bg-slate-900/80 backdrop-blur-md p-1 rounded-full border border-white/20 shadow-xs gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setSection2ImageTab('sign')}
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                              section2ImageTab === 'sign'
+                                ? 'bg-[#0052CC] text-white shadow-xs'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                            aria-label="Voir l'enseigne officielle"
+                          >
+                            {lang === 'fr' ? 'Enseigne' : 'Sign'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSection2ImageTab('suite')}
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                              section2ImageTab === 'suite'
+                                ? 'bg-[#0052CC] text-white shadow-xs'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                            aria-label="Voir le plateau technique"
+                          >
+                            {lang === 'fr' ? 'Plateau' : 'Suite'}
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Bottom Banner overlay on image */}
+                      <div className="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
+                        <div className="text-[10px] font-mono tracking-wider text-sky-300 font-bold uppercase">
+                          {section2ImageTab === 'sign'
+                            ? 'Bonapriso, Douala · (+237) 693 447 810'
+                            : (lang === 'fr' ? 'Cyclo-ergomètre & ECG 12D' : 'Medical Ergometer & ECG')}
+                        </div>
+                        <div className="text-xs font-extrabold drop-shadow-sm">
+                          {section2ImageTab === 'sign'
+                            ? (lang === 'fr'
+                                ? '« La santé notre priorité, le professionnalisme notre obligation »'
+                                : '“Your Health, Our Priority · Professionalism, Our Obligation”')
+                            : (lang === 'fr'
+                                ? 'Examens & Dépistages sur place le jour même'
+                                : 'Same-day on-site cardiac examinations')}
+                        </div>
+                      </div>
                     </div>
+
                     <div className="bg-slate-50 p-5 text-[#0F172A] border-t border-slate-200/80">
                       <span className="text-xs font-bold uppercase tracking-wider text-[#0052CC] block">
-                        {siteData.specialty[lang]} · Bonapriso, Douala
+                        {section2ImageTab === 'sign'
+                          ? (lang === 'fr'
+                              ? 'Cabinet Médical Agréé · Bonapriso, Douala'
+                              : 'Accredited Medical Practice · Bonapriso, Douala')
+                          : (lang === 'fr'
+                              ? 'Plateau Technique & Consultations · Bonapriso'
+                              : 'Diagnostic Platform & Consultations · Bonapriso')}
                       </span>
                       <h3 className="text-xl sm:text-2xl font-extrabold mt-0.5 text-[#0F172A]">
-                        {siteData.doctorName}
+                        {section2ImageTab === 'sign'
+                          ? siteData.clinicName[lang]
+                          : (lang === 'fr'
+                              ? 'Salle d’Explorations & d’Épreuve d’Effort'
+                              : 'Cardiac Explorations & Stress Test Suite')}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-1">{siteData.clinicName[lang]}</p>
+                      <p className="text-xs text-slate-600 mt-1">
+                        {section2ImageTab === 'sign'
+                          ? (lang === 'fr'
+                              ? 'Cabinet de cardiologie dirigé par le Dr Annick TCHAM · Tél : (+237) 693 447 810'
+                              : 'Cardiology practice led by Dr Annick TCHAM · Tel: (+237) 693 447 810')
+                          : (lang === 'fr'
+                              ? 'Épreuve d’effort continue, ECG 12 dérivations, Holter et suivi tensionnel'
+                              : 'Continuous exercise stress testing, 12-lead ECG, Holter and blood pressure care')}
+                      </p>
                     </div>
                   </div>
                 </motion.div>
@@ -2047,14 +2141,15 @@ export default function App() {
                 {
                   span: 'lg:col-span-6',
                   src: EQUIPMENT_IMAGES.stressTest,
+                  secondarySrc: EQUIPMENT_IMAGES.stressBike,
                   tag: { fr: 'EXPLORATION FONCTIONNELLE', en: 'EXERCISE CARDIOLOGY' },
                   title: {
                     fr: 'Plateau d’Épreuve d’Effort Cardiologique',
                     en: 'Cardiac Exercise Stress Test Suite',
                   },
                   desc: {
-                    fr: 'Cyclo-ergomètre médical connecté à une surveillance ECG 12 dérivations continue à l’effort.',
-                    en: 'Medical ergometer connected to continuous 12-lead exercise ECG telemetry.',
+                    fr: 'Installation réelle au cabinet : cyclo-ergomètre médical connecté à une surveillance ECG 12 dérivations continue à l’effort.',
+                    en: 'Real clinic suite: medical ergometer connected to continuous 12-lead exercise ECG telemetry.',
                   },
                 },
                 {
@@ -2082,15 +2177,28 @@ export default function App() {
                 >
                   <div className="relative h-52 sm:h-60 overflow-hidden bg-slate-100">
                     <img
-                      src={eq.src}
+                      src={eq.secondarySrc && stressViewBike ? eq.secondarySrc : eq.src}
                       alt={eq.title[lang]}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute top-3.5 left-3.5 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs text-[#0F172A] border border-slate-200/80 shadow-2xs">
                       {eq.tag[lang]}
                     </span>
+                    {eq.secondarySrc && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setStressViewBike(!stressViewBike);
+                        }}
+                        className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-slate-900/85 hover:bg-[#0052CC] backdrop-blur-md text-white text-[10px] font-bold border border-white/25 shadow-xs transition-colors flex items-center gap-1 cursor-pointer"
+                        title={lang === 'fr' ? 'Changer de vue (Salle / Vélo)' : 'Toggle view (Suite / Ergometer)'}
+                      >
+                        <span>{stressViewBike ? (lang === 'fr' ? 'Vue Salle' : 'Suite') : (lang === 'fr' ? 'Zoom Vélo' : 'Bike')}</span>
+                      </button>
+                    )}
                   </div>
                   <div className="p-5 sm:p-6 text-[#0F172A] flex-1 flex flex-col justify-between bg-white">
                     <div>
@@ -2115,11 +2223,25 @@ export default function App() {
               <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[280px] overflow-hidden bg-slate-100">
                 <img
                   src={EQUIPMENT_IMAGES.clinicInterior}
-                  alt={siteData.clinicName[lang]}
+                  alt={
+                    lang === 'fr'
+                      ? 'Salle d’attente moderne et espace d’accueil du Cabinet Médical de Cardiologie Paris 16 à Bonapriso'
+                      : 'Modern waiting lounge and reception of Paris 16 Cardiology Clinic in Bonapriso'
+                  }
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                <div className="absolute top-4 left-4 z-10">
+                  <span className="px-3 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 shadow-xs flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>
+                      {lang === 'fr'
+                        ? 'Salle d’Attente & Accueil des Patients'
+                        : 'Patient Waiting Area & Reception'}
+                    </span>
+                  </span>
+                </div>
                 <div className="absolute bottom-4 left-4 right-4 text-white flex items-center gap-3">
                   <img
                     src={siteData.logoUrl}
@@ -2129,7 +2251,9 @@ export default function App() {
                   />
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
-                      Bonapriso, Douala · Cameroun
+                      {lang === 'fr'
+                        ? 'Salle d’Attente & Accueil · Bonapriso'
+                        : 'Waiting Lounge & Reception · Bonapriso'}
                     </div>
                     <div className="text-sm font-extrabold">{siteData.clinicName[lang]}</div>
                   </div>
@@ -2223,13 +2347,13 @@ export default function App() {
                   <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight text-white">
                     {lang === 'fr' ? (
                       <>
-                        Planifiez Votre Consultation avec le{' '}
-                        <span className="text-sky-300">{siteData.doctorName}</span>
+                        Planifiez Votre Consultation avec nos{' '}
+                        <span className="text-sky-300">Médecins Spécialistes</span>
                       </>
                     ) : (
                       <>
-                        Schedule Your Consultation with{' '}
-                        <span className="text-sky-300">{siteData.doctorName}</span>
+                        Schedule Your Consultation with our{' '}
+                        <span className="text-sky-300">Medical Specialists</span>
                       </>
                     )}
                   </h2>
@@ -2318,7 +2442,27 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-[#061B49] mb-1">
+                          {lang === 'fr' ? 'Médecin / Praticien souhaité *' : 'Doctor / Practitioner *'}
+                        </label>
+                        <div className="relative">
+                          <Stethoscope className="w-4 h-4 text-[#0052CC] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <select
+                            value={inlineDoctor}
+                            onChange={(e) => setInlineDoctor(e.target.value)}
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200 text-sm font-semibold text-[#061B49] focus:outline-none focus:border-[#0052CC]"
+                          >
+                            {doctorOptions.map((doc) => (
+                              <option key={doc} value={doc}>
+                                {doc}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
                       <div>
                         <label className="block text-xs font-bold text-[#061B49] mb-1">
                           {lang === 'fr' ? 'E-mail (optionnel)' : 'Email (optional)'}
@@ -2331,7 +2475,9 @@ export default function App() {
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200 text-sm text-[#061B49] focus:outline-none focus:border-[#0052CC]"
                         />
                       </div>
+                    </div>
 
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-[#061B49] mb-1">
                           {lang === 'fr' ? 'Date souhaitée *' : 'Preferred Date *'}
@@ -2503,8 +2649,8 @@ export default function App() {
                     <a
                       href={`https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(
                         lang === 'fr'
-                          ? `Bonjour Dr Annick TCHAM (Cabinet Médical de Cardiologie Paris 16), je souhaite prendre rendez-vous.\nNom : ${inlineName || '...'}\nMotif : ${inlineService}\nDate souhaitée : ${inlineDate || '...'}\nHeure souhaitée : ${inlineTime || '...'}${inlineNotes ? `\nPrécisions : ${inlineNotes}` : ''}${inlineUrgent ? '\nURGENCE : Oui' : ''}`
-                          : `Hello Dr Annick TCHAM (Paris 16 Cardiology Medical Practice), I would like to book an appointment.\nName: ${inlineName || '...'}\nReason: ${inlineService}\nPreferred Date: ${inlineDate || '...'}\nPreferred Time: ${inlineTime || '...'}${inlineNotes ? `\nNotes: ${inlineNotes}` : ''}${inlineUrgent ? '\nURGENT: Yes' : ''}`
+                          ? `Bonjour ${inlineDoctor} (Cabinet Médical de Cardiologie Paris 16), je souhaite prendre rendez-vous.\nNom : ${inlineName || '...'}\nMédecin : ${inlineDoctor}\nMotif : ${inlineService}\nDate souhaitée : ${inlineDate || '...'}\nHeure souhaitée : ${inlineTime || '...'}${inlineNotes ? `\nPrécisions : ${inlineNotes}` : ''}${inlineUrgent ? '\nURGENCE : Oui' : ''}`
+                          : `Hello ${inlineDoctor} (Paris 16 Cardiology Medical Practice), I would like to book an appointment.\nName: ${inlineName || '...'}\nDoctor: ${inlineDoctor}\nReason: ${inlineService}\nPreferred Date: ${inlineDate || '...'}\nPreferred Time: ${inlineTime || '...'}${inlineNotes ? `\nNotes: ${inlineNotes}` : ''}${inlineUrgent ? '\nURGENT: Yes' : ''}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

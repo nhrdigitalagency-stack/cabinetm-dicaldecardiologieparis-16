@@ -84,8 +84,12 @@ function loadLocalStore(): LocalStore {
     if (fs.existsSync(CACHE_FILE)) {
       const raw = fs.readFileSync(CACHE_FILE, 'utf-8');
       const parsed = JSON.parse(raw);
+      const loadedSiteData = ensureRichArticles(parsed.siteData || INITIAL_CLINIC_DATA);
+      if (!loadedSiteData.availableDoctors || loadedSiteData.availableDoctors.length === 0) {
+        loadedSiteData.availableDoctors = INITIAL_CLINIC_DATA.availableDoctors;
+      }
       return {
-        siteData: ensureRichArticles(parsed.siteData || INITIAL_CLINIC_DATA),
+        siteData: loadedSiteData,
         testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : INITIAL_TESTIMONIALS,
         appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
         adminCredentials: parsed.adminCredentials || {
@@ -380,6 +384,7 @@ app.post('/api/appointments', async (req: Request, res: Response) => {
     const patientName = sanitizeText(req.body?.patientName, 100);
     const phone = sanitizeText(req.body?.phone, 40);
     const email = sanitizeText(req.body?.email, 100);
+    const doctor = sanitizeText(req.body?.doctor, 100) || 'Dr Annick TCHAM';
     const preferredDate = sanitizeText(req.body?.preferredDate, 30);
     const preferredTime = sanitizeText(req.body?.preferredTime, 30);
     const reason = sanitizeText(req.body?.reason, 150);
@@ -399,6 +404,7 @@ app.post('/api/appointments', async (req: Request, res: Response) => {
       patientName,
       phone,
       email,
+      doctor,
       preferredDate,
       preferredTime: preferredTime || 'Matin (08h30 - 12h00)',
       reason: reason || 'Consultation Cardiologique',

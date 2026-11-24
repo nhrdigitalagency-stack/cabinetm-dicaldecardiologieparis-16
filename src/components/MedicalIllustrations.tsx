@@ -8,10 +8,13 @@ export const EQUIPMENT_IMAGES = {
   etoProbe: '/assets/images/eto_transesophageal_probe_1794561607480.jpg',
   vascularDoppler: '/assets/images/vascular_doppler_carotid_1794561608731.jpg',
   mapa: '/assets/images/mapa_blood_pressure_1794470528253.jpg',
-  stressTest: '/assets/images/stress_test_ergometer_1794470530593.jpg',
+  stressTest: '/assets/images/plateau_technique_epreuve_effort_ecg.jpg',
+  stressBike: '/assets/images/velo_ergometrique_epreuve_effort.jpg',
   polygraphy: '/assets/images/sleep_apnea_polygraphy_1794470532108.jpg',
   hypertensionConsult: '/assets/images/hypertension_heart_consultation_1794561611506.jpg',
-  clinicInterior: '/assets/images/cardiology_clinic_interior_1794561610577.jpg',
+  clinicInterior: '/assets/images/salle_attente_accueil_paris16.jpg',
+  clinicSign: '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg',
+  waitingRoom: '/assets/images/salle_attente_accueil_paris16.jpg',
 };
 
 interface IllustrationProps {
@@ -95,18 +98,19 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
       case 'stress-test':
         return {
           src: EQUIPMENT_IMAGES.stressTest,
-          alt: 'Plateau d’épreuve d’effort cardiologique avec cyclo-ergomètre médical',
-          badge: 'Épreuve d’Effort',
-          sub: 'Ergométrie & télémétrie ECG',
+          alt: 'Plateau d’épreuve d’effort et ergomètre médical — Cabinet Médical de Cardiologie Paris 16',
+          badge: 'Épreuve d’Effort Réelle',
+          sub: 'Cyclo-ergomètre & monitoring ECG',
           objectPos: 'object-center',
           icon: HeartPulse,
         };
       case 'clinic-interior':
+      case 'waiting-room':
         return {
           src: EQUIPMENT_IMAGES.clinicInterior,
-          alt: 'Plateau technique et accueil du Cabinet Médical de Cardiologie Paris 16 à Bonapriso',
-          badge: 'Cabinet Paris 16 · Bonapriso',
-          sub: 'Plateau cardiologique sur place',
+          alt: 'Salle d’attente moderne et espace accueil du Cabinet Médical de Cardiologie Paris 16 à Bonapriso',
+          badge: 'Salle d’Attente & Accueil',
+          sub: 'Cabinet Paris 16 · Bonapriso Douala',
           objectPos: 'object-center',
           icon: Stethoscope,
         };

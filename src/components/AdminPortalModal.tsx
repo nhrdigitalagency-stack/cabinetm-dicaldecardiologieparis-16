@@ -573,6 +573,27 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-[#061B49] mb-1">
+                    Médecins proposés au rendez-vous (séparés par des virgules)
+                  </label>
+                  <input
+                    type="text"
+                    value={(draftData.availableDoctors || ['Dr Annick TCHAM', 'DR MICHEL NLEND', 'DR ALEX LEFANG']).join(', ')}
+                    onChange={(e) =>
+                      setDraftData({
+                        ...draftData,
+                        availableDoctors: e.target.value
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      })
+                    }
+                    placeholder="Dr Annick TCHAM, DR MICHEL NLEND, DR ALEX LEFANG"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200 text-sm font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#061B49] mb-1">
                     Téléphone / Rendez-vous
                   </label>
                   <input
@@ -954,10 +975,15 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         className="p-4 rounded-2xl bg-[#F4F8FD] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       >
                         <div className="space-y-1">
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-2.5 flex-wrap">
                             <span className="text-sm font-bold text-[#061B49]">
                               {appt.patientName}
                             </span>
+                            {appt.doctor && (
+                              <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-[#0052CC]">
+                                {appt.doctor}
+                              </span>
+                            )}
                             {appt.isUrgent && (
                               <span className="text-xs font-bold text-[#DC141C]">· URGENCE</span>
                             )}

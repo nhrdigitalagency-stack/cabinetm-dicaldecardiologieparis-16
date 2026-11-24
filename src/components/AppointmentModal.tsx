@@ -10,6 +10,7 @@ import {
   X,
   AlertCircle,
   MessageCircle,
+  Stethoscope,
 } from 'lucide-react';
 import { ClinicSiteData, Language } from '../data/initialClinicData';
 
@@ -28,9 +29,17 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
   lang,
   preselectedSubject = '',
 }) => {
+  const doctorOptions =
+    siteData.availableDoctors && siteData.availableDoctors.length > 0
+      ? siteData.availableDoctors
+      : ['Dr Annick TCHAM', 'DR MICHEL NLEND', 'DR ALEX LEFANG'];
+
   const [patientName, setPatientName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [selectedDoctor, setSelectedDoctor] = useState(
+    doctorOptions[0] || 'Dr Annick TCHAM'
+  );
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTime, setPreferredTime] = useState(
     lang === 'fr' ? 'Matin (08h00 - 12h30)' : 'Morning (08:00 AM - 12:30 PM)'
@@ -88,6 +97,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
           patientName: patientName.trim(),
           phone: phone.trim(),
           email: email.trim(),
+          doctor: selectedDoctor,
           preferredDate,
           preferredTime,
           reason: isUrgent ? 'Consultation Urgente' : 'Consultation Planifiée',
@@ -105,6 +115,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
             patientName: patientName.trim(),
             phone: phone.trim(),
             email: email.trim(),
+            doctor: selectedDoctor,
             preferredDate,
             preferredTime,
             reason: isUrgent ? 'Consultation Urgente' : 'Consultation Planifiée',
@@ -130,6 +141,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
           patientName: patientName.trim(),
           phone: phone.trim(),
           email: email.trim(),
+          doctor: selectedDoctor,
           preferredDate,
           preferredTime,
           reason: isUrgent ? 'Consultation Urgente' : 'Consultation Planifiée',
@@ -151,8 +163,8 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
 
   const whatsappDirectUrl = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(
     lang === 'fr'
-      ? `Bonjour Dr Annick TCHAM (Cabinet Médical de Cardiologie Paris 16), je souhaite prendre rendez-vous.\nNom : ${patientName || '...'}\nMotif : ${explorationOrPathology}\nDate souhaitée : ${preferredDate || '...'}\nHeure souhaitée : ${preferredTime || '...'}${notes ? `\nPrécisions : ${notes}` : ''}${isUrgent ? '\nURGENCE : Oui' : ''}`
-      : `Hello Dr Annick TCHAM (Paris 16 Cardiology Medical Practice), I would like to book an appointment.\nName: ${patientName || '...'}\nReason: ${explorationOrPathology}\nPreferred Date: ${preferredDate || '...'}\nPreferred Time: ${preferredTime || '...'}${notes ? `\nNotes: ${notes}` : ''}${isUrgent ? '\nURGENT: Yes' : ''}`
+      ? `Bonjour ${selectedDoctor} (Cabinet Médical de Cardiologie Paris 16), je souhaite prendre rendez-vous.\nNom : ${patientName || '...'}\nMédecin : ${selectedDoctor}\nMotif : ${explorationOrPathology}\nDate souhaitée : ${preferredDate || '...'}\nHeure souhaitée : ${preferredTime || '...'}${notes ? `\nPrécisions : ${notes}` : ''}${isUrgent ? '\nURGENCE : Oui' : ''}`
+      : `Hello ${selectedDoctor} (Paris 16 Cardiology Medical Practice), I would like to book an appointment.\nName: ${patientName || '...'}\nDoctor: ${selectedDoctor}\nReason: ${explorationOrPathology}\nPreferred Date: ${preferredDate || '...'}\nPreferred Time: ${preferredTime || '...'}${notes ? `\nNotes: ${notes}` : ''}${isUrgent ? '\nURGENT: Yes' : ''}`
   )}`;
 
   return (
@@ -185,12 +197,18 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               </h3>
               <p className="text-sm text-slate-600 mt-2 max-w-md mx-auto">
                 {lang === 'fr'
-                  ? `Merci ${patientName}. Le secrétariat du ${siteData.doctorName} vous recontactera très rapidement au ${phone}.`
-                  : `Thank you ${patientName}. ${siteData.doctorName}'s office will contact you promptly at ${phone}.`}
+                  ? `Merci ${patientName}. Le secrétariat du cabinet et du ${selectedDoctor} vous recontactera très rapidement au ${phone}.`
+                  : `Thank you ${patientName}. The clinic reception and ${selectedDoctor}'s office will contact you promptly at ${phone}.`}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1.5">
+              <div>
+                <span className="text-slate-500">
+                  {lang === 'fr' ? 'Médecin / Praticien :' : 'Doctor / Practitioner:'}
+                </span>{' '}
+                <strong className="text-[#0052CC]">{selectedDoctor}</strong>
+              </div>
               <div>
                 <span className="text-slate-500">
                   {lang === 'fr' ? 'Motif / Exploration :' : 'Reason / Exam:'}
@@ -247,8 +265,8 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 </p>
                 <h3 className="text-xl font-extrabold text-[#0F172A]">
                   {lang === 'fr'
-                    ? `Prendre Rendez-vous avec ${siteData.doctorName}`
-                    : `Book an Appointment with ${siteData.doctorName}`}
+                    ? `Prendre Rendez-vous avec ${selectedDoctor}`
+                    : `Book an Appointment with ${selectedDoctor}`}
                 </h3>
                 <p className="text-xs text-slate-500">
                   {lang === 'fr'
@@ -295,10 +313,30 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#061B49] mb-1">
-                    {lang === 'fr' ? 'Adresse e-mail' : 'Email Address'}
+                    {lang === 'fr' ? 'Médecin / Praticien souhaité *' : 'Doctor / Practitioner *'}
+                  </label>
+                  <div className="relative">
+                    <Stethoscope className="w-4 h-4 text-[#0052CC] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <select
+                      value={selectedDoctor}
+                      onChange={(e) => setSelectedDoctor(e.target.value)}
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#F4F8FD] border border-slate-200 text-sm font-semibold text-[#061B49] focus:outline-none focus:border-[#0052CC]"
+                    >
+                      {doctorOptions.map((doc) => (
+                        <option key={doc} value={doc}>
+                          {doc}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#061B49] mb-1">
+                    {lang === 'fr' ? 'Adresse e-mail (optionnel)' : 'Email Address (optional)'}
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -311,7 +349,9 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     />
                   </div>
                 </div>
+              </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#061B49] mb-1">
                     {lang === 'fr' ? 'Date souhaitée *' : 'Preferred Date *'}
@@ -386,8 +426,8 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               <div>
                 <label className="block text-xs font-bold text-[#061B49] mb-1">
                   {lang === 'fr'
-                    ? 'Symptômes ou précisions pour le Dr Annick TCHAM (optionnel)'
-                    : 'Symptoms or notes for Dr Annick TCHAM (optional)'}
+                    ? `Symptômes ou précisions pour le ${selectedDoctor} (optionnel)`
+                    : `Symptoms or notes for ${selectedDoctor} (optional)`}
                 </label>
                 <div className="relative">
                   <FileText className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />

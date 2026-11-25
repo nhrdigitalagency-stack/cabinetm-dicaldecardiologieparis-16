@@ -1240,8 +1240,8 @@ export default function App() {
                           ? `${siteData.specialty[lang]} · Bonapriso, Douala`
                           : section2ImageTab === 'sign'
                             ? (lang === 'fr'
-                                ? 'Cabinet Médical Agréé · Bonapriso, Douala'
-                                : 'Accredited Medical Practice · Bonapriso, Douala')
+                                ? 'Cabinet Médical · Bonapriso, Douala'
+                                : 'Medical Practice · Bonapriso, Douala')
                             : (lang === 'fr'
                                 ? 'Plateau Technique & Consultations · Bonapriso'
                                 : 'Diagnostic Platform & Consultations · Bonapriso')}

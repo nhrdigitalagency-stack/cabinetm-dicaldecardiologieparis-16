@@ -159,7 +159,7 @@ export const CardiologyInsightsSection: React.FC<CardiologyInsightsSectionProps>
   }, [siteData, lang]);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-8">
+    <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-8">
       {/* Embedded JSON-LD for Search Engine Crawlers */}
       <script
         type="application/ld+json"

@@ -131,7 +131,7 @@ export default function App() {
   const [expandedPathologyId, setExpandedPathologyId] = useState<string | null>('hta');
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>('ecg');
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
-  const [section2ImageTab, setSection2ImageTab] = useState<'sign' | 'suite'>('sign');
+  const [section2ImageTab, setSection2ImageTab] = useState<'doctor' | 'sign' | 'suite'>('doctor');
   const [stressViewBike, setStressViewBike] = useState(false);
 
   // Inline Strategic Appointment Section state (Section 9)
@@ -645,9 +645,9 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* FLOATING TRANSPARENT ROUNDED HEADER — Calibrated for Mobile (320px+), Tablet (640px–1023px), Laptop (1024px–1279px) & Desktop (1280px+) with >= 48x48px Touch Targets */}
-        <div className="sticky top-2 sm:top-3 z-50 w-full px-2 sm:px-4 lg:px-4 xl:px-8">
-          <header className="max-w-7xl mx-auto bg-white/92 backdrop-blur-xl rounded-2xl sm:rounded-full border border-slate-200/90 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.1)] px-2.5 sm:px-4 lg:px-4 xl:px-6 min-h-[60px] sm:min-h-[68px] lg:min-h-[72px] xl:min-h-20 py-1.5 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-2 xl:gap-4 transition-all">
+        {/* FLOATING TRANSPARENT ROUNDED HEADER — Full Page Calibrated with max-w-[1600px] & >= 48x48px Touch Targets */}
+        <div className="sticky top-2 sm:top-3 z-50 w-full px-2 sm:px-4 lg:px-6 xl:px-10">
+          <header className="max-w-[1600px] w-full mx-auto bg-white/92 backdrop-blur-xl rounded-2xl sm:rounded-full border border-slate-200/90 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.1)] px-2.5 sm:px-4 lg:px-6 xl:px-8 min-h-[60px] sm:min-h-[68px] lg:min-h-[72px] xl:min-h-20 py-1.5 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-2 xl:gap-4 transition-all">
             {/* Zone 1: Brand Wordmark + Official Logo — >= 48x48px Accessible Touch Target */}
             <a
               href="/accueil"
@@ -790,7 +790,7 @@ export default function App() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="lg:hidden mt-2 max-w-7xl mx-auto bg-white/98 backdrop-blur-xl rounded-2xl border border-slate-200/90 shadow-xl p-3.5 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto"
+                className="lg:hidden mt-2 max-w-[1600px] w-full mx-auto bg-white/98 backdrop-blur-xl rounded-2xl border border-slate-200/90 shadow-xl p-3.5 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">
@@ -868,7 +868,7 @@ export default function App() {
       <main className="flex-1">
         {/* SUBPAGE HEADER BANNER (When viewing dedicated subpages) */}
         {activePage !== 'home' && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-6 pb-4">
             <div className="rounded-3xl bg-[#0F172A] border border-slate-800 text-white p-8 sm:p-12 shadow-lg relative overflow-hidden">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
                 <div>
@@ -932,25 +932,26 @@ export default function App() {
         )}
 
         {/* =====================================================================
-            SECTION 1: HERO SECTION WITH ZOOMING PORTRAIT BACKGROUND & DARK SCRIM
+            SECTION 1: HERO SECTION FULL SCREEN / FULL PAGE WITH DOCTOR PORTRAIT BACKGROUND
            ===================================================================== */}
         {activePage === 'home' && (
-          <section className="relative mx-3 sm:mx-6 lg:mx-8 mt-4 rounded-3xl overflow-hidden min-h-[620px] lg:min-h-[680px] flex items-center shadow-xl border border-slate-800/40">
+          <section className="relative w-full min-h-[92vh] lg:min-h-screen overflow-hidden flex items-center border-b border-slate-800/40 -mt-2 sm:-mt-3">
             {/* Background Image with Continuous Zoom Animation (Ken Burns) */}
             <div className="absolute inset-0 overflow-hidden z-0">
               <img
-                src="/assets/images/salle_attente_accueil_paris16.jpg"
-                alt={`${siteData.clinicName[lang]} — Bonapriso, Douala`}
+                src="/assets/images/dr_annick_tcham_portrait.jpg"
+                alt={`${siteData.doctorName} — ${siteData.clinicName[lang]}`}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center animate-hero-zoom"
+                className="w-full h-full object-cover object-[center_15%] sm:object-[right_20%] lg:object-[82%_20%] animate-hero-zoom"
               />
-              {/* Semi-transparent dark overlay calibrated so background photo remains clearly visible */}
-              <div className="absolute inset-0 bg-slate-950/65" />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/35" />
+              {/* Semi-transparent dark overlay calibrated so text is crisp on the left and Dr Annick Tcham is clearly visible on the right */}
+              <div className="absolute inset-0 bg-slate-950/55 lg:bg-slate-950/45" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-transparent sm:via-slate-950/80 sm:to-slate-950/20 lg:via-slate-950/65 lg:to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/35" />
             </div>
 
-            {/* Foreground Hero Content — Extra bottom padding so bottom wave never overlaps text */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-12 pb-24 sm:py-20 lg:py-24 relative z-10 w-full">
+            {/* Foreground Hero Content — Full width max-w-[1600px] */}
+            <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-16 pb-24 sm:py-20 lg:py-28 relative z-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 {/* Left Column (7 cols): Slogans, Headline, Synthesis & Actions */}
                 <motion.div
@@ -1128,7 +1129,7 @@ export default function App() {
             - Image Clip Reveal, Scroll Parallax, Word-by-Word Text Mask Reveal, Signature Reveal
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'about') && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20">
             <div className="bg-white rounded-3xl p-5 sm:p-10 lg:p-12 section-hover-border">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 {/* Clinic / Facility Portrait with Clip Reveal & Clean Editorial Caption Footer */}
@@ -1140,35 +1141,53 @@ export default function App() {
                   className="lg:col-span-5"
                 >
                   <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white group flex flex-col">
-                    <div className="overflow-hidden h-[340px] sm:h-[420px] bg-slate-100 relative">
+                    <div className="overflow-hidden h-[360px] sm:h-[440px] bg-slate-100 relative">
                       <img
                         src={
-                          section2ImageTab === 'sign'
-                            ? '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg'
-                            : '/assets/images/plateau_technique_epreuve_effort_ecg.jpg'
+                          section2ImageTab === 'doctor'
+                            ? '/assets/images/dr_annick_tcham_portrait.jpg'
+                            : section2ImageTab === 'sign'
+                              ? '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg'
+                              : '/assets/images/plateau_technique_epreuve_effort_ecg.jpg'
                         }
                         alt={
-                          section2ImageTab === 'sign'
-                            ? 'Cabinet Médical de Cardiologie Paris 16 — Enseigne Officielle Bonapriso'
-                            : 'Plateau Technique & Salle d’Épreuve d’Effort — Cabinet Paris 16'
+                          section2ImageTab === 'doctor'
+                            ? `${siteData.doctorName} — ${siteData.specialty[lang]}`
+                            : section2ImageTab === 'sign'
+                              ? 'Cabinet Médical de Cardiologie Paris 16 — Enseigne Officielle Bonapriso'
+                              : 'Plateau Technique & Salle d’Épreuve d’Effort — Cabinet Paris 16'
                         }
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-center transition-all duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none" />
 
                       {/* Top Badges / View Toggle Buttons */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5 z-10">
                         <span className="px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[10px] font-bold border border-white/20 shadow-xs">
-                          {section2ImageTab === 'sign'
-                            ? (lang === 'fr' ? 'Enseigne Officielle' : 'Official Clinic Sign')
-                            : (lang === 'fr' ? 'Salle d’Examens' : 'Exam Suite')}
+                          {section2ImageTab === 'doctor'
+                            ? (lang === 'fr' ? 'Médecin Spécialiste' : 'Cardiologist')
+                            : section2ImageTab === 'sign'
+                              ? (lang === 'fr' ? 'Enseigne Officielle' : 'Official Clinic Sign')
+                              : (lang === 'fr' ? 'Salle d’Examens' : 'Exam Suite')}
                         </span>
-                        <div className="flex items-center bg-slate-900/80 backdrop-blur-md p-1 rounded-full border border-white/20 shadow-xs gap-1">
+                        <div className="flex items-center bg-slate-900/85 backdrop-blur-md p-1 rounded-full border border-white/20 shadow-xs gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setSection2ImageTab('doctor')}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                              section2ImageTab === 'doctor'
+                                ? 'bg-[#0052CC] text-white shadow-xs'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                            aria-label="Voir le portrait du Dr Annick Tcham"
+                          >
+                            Dr Tcham
+                          </button>
                           <button
                             type="button"
                             onClick={() => setSection2ImageTab('sign')}
-                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
                               section2ImageTab === 'sign'
                                 ? 'bg-[#0052CC] text-white shadow-xs'
                                 : 'text-slate-300 hover:text-white'
@@ -1180,7 +1199,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setSection2ImageTab('suite')}
-                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
                               section2ImageTab === 'suite'
                                 ? 'bg-[#0052CC] text-white shadow-xs'
                                 : 'text-slate-300 hover:text-white'
@@ -1195,47 +1214,57 @@ export default function App() {
                       {/* Bottom Banner overlay on image */}
                       <div className="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
                         <div className="text-[10px] font-mono tracking-wider text-sky-300 font-bold uppercase">
-                          {section2ImageTab === 'sign'
-                            ? 'Bonapriso, Douala · (+237) 693 447 810'
-                            : (lang === 'fr' ? 'Cyclo-ergomètre & ECG 12D' : 'Medical Ergometer & ECG')}
+                          {section2ImageTab === 'doctor'
+                            ? `${siteData.specialty[lang]} · Bonapriso Douala`
+                            : section2ImageTab === 'sign'
+                              ? 'Bonapriso, Douala · (+237) 693 447 810'
+                              : (lang === 'fr' ? 'Cyclo-ergomètre & ECG 12D' : 'Medical Ergometer & ECG')}
                         </div>
                         <div className="text-xs font-extrabold drop-shadow-sm">
-                          {section2ImageTab === 'sign'
-                            ? (lang === 'fr'
-                                ? '« La santé notre priorité, le professionnalisme notre obligation »'
-                                : '“Your Health, Our Priority · Professionalism, Our Obligation”')
-                            : (lang === 'fr'
-                                ? 'Examens & Dépistages sur place le jour même'
-                                : 'Same-day on-site cardiac examinations')}
+                          {section2ImageTab === 'doctor'
+                            ? siteData.doctorName
+                            : section2ImageTab === 'sign'
+                              ? (lang === 'fr'
+                                  ? '« La santé notre priorité, le professionnalisme notre obligation »'
+                                  : '“Your Health, Our Priority · Professionalism, Our Obligation”')
+                              : (lang === 'fr'
+                                  ? 'Examens & Dépistages sur place le jour même'
+                                  : 'Same-day on-site cardiac examinations')}
                         </div>
                       </div>
                     </div>
 
                     <div className="bg-slate-50 p-5 text-[#0F172A] border-t border-slate-200/80">
                       <span className="text-xs font-bold uppercase tracking-wider text-[#0052CC] block">
-                        {section2ImageTab === 'sign'
-                          ? (lang === 'fr'
-                              ? 'Cabinet Médical Agréé · Bonapriso, Douala'
-                              : 'Accredited Medical Practice · Bonapriso, Douala')
-                          : (lang === 'fr'
-                              ? 'Plateau Technique & Consultations · Bonapriso'
-                              : 'Diagnostic Platform & Consultations · Bonapriso')}
+                        {section2ImageTab === 'doctor'
+                          ? `${siteData.specialty[lang]} · Bonapriso, Douala`
+                          : section2ImageTab === 'sign'
+                            ? (lang === 'fr'
+                                ? 'Cabinet Médical Agréé · Bonapriso, Douala'
+                                : 'Accredited Medical Practice · Bonapriso, Douala')
+                            : (lang === 'fr'
+                                ? 'Plateau Technique & Consultations · Bonapriso'
+                                : 'Diagnostic Platform & Consultations · Bonapriso')}
                       </span>
                       <h3 className="text-xl sm:text-2xl font-extrabold mt-0.5 text-[#0F172A]">
-                        {section2ImageTab === 'sign'
-                          ? siteData.clinicName[lang]
-                          : (lang === 'fr'
-                              ? 'Salle d’Explorations & d’Épreuve d’Effort'
-                              : 'Cardiac Explorations & Stress Test Suite')}
+                        {section2ImageTab === 'doctor'
+                          ? siteData.doctorName
+                          : section2ImageTab === 'sign'
+                            ? siteData.clinicName[lang]
+                            : (lang === 'fr'
+                                ? 'Salle d’Explorations & d’Épreuve d’Effort'
+                                : 'Cardiac Explorations & Stress Test Suite')}
                       </h3>
                       <p className="text-xs text-slate-600 mt-1">
-                        {section2ImageTab === 'sign'
-                          ? (lang === 'fr'
-                              ? 'Cabinet de cardiologie dirigé par le Dr Annick TCHAM · Tél : (+237) 693 447 810'
-                              : 'Cardiology practice led by Dr Annick TCHAM · Tel: (+237) 693 447 810')
-                          : (lang === 'fr'
-                              ? 'Épreuve d’effort continue, ECG 12 dérivations, Holter et suivi tensionnel'
-                              : 'Continuous exercise stress testing, 12-lead ECG, Holter and blood pressure care')}
+                        {section2ImageTab === 'doctor'
+                          ? siteData.clinicName[lang]
+                          : section2ImageTab === 'sign'
+                            ? (lang === 'fr'
+                                ? 'Cabinet de cardiologie dirigé par le Dr Annick TCHAM · Tél : (+237) 693 447 810'
+                                : 'Cardiology practice led by Dr Annick TCHAM · Tel: (+237) 693 447 810')
+                            : (lang === 'fr'
+                                ? 'Épreuve d’effort continue, ECG 12 dérivations, Holter et suivi tensionnel'
+                                : 'Continuous exercise stress testing, 12-lead ECG, Holter and blood pressure care')}
                       </p>
                     </div>
                   </div>
@@ -1362,7 +1391,7 @@ export default function App() {
             - Stagger Cards Reveal, 3D Card Hover, Icon Draw, Inline Card Expansion
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'pathologies') && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-10">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
@@ -1486,7 +1515,7 @@ export default function App() {
             - 60-30-10 Neutral White Surface with Single-Tone Clinical Blue Progress
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'about') && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20">
             <div className="bg-white rounded-3xl p-7 sm:p-12 text-[#0F172A] section-hover-border relative overflow-hidden">
               <div className="max-w-2xl mb-10">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
@@ -1595,7 +1624,7 @@ export default function App() {
             - Image Zoom Reveal, Interactive Hotspots & Floating Labels, Sleep Apnea Banner
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'explorations') && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-10">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <div className="inline-flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0052CC]">
@@ -1885,7 +1914,7 @@ export default function App() {
             - Utilise uniquement les données réelles et vérifiées du cabinet
            ===================================================================== */}
         {activePage === 'home' && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20">
             <div className="bg-white rounded-3xl p-6 sm:p-10 section-hover-border space-y-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
@@ -2006,7 +2035,7 @@ export default function App() {
             SECTION 7: TÉMOIGNAGES DES PATIENTS (SMOOTH SLIDER + DIRECT PUBLISH)
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'testimonials') && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20">
             <TestimonialsSection
               testimonials={testimonials}
               siteData={siteData}
@@ -2028,7 +2057,7 @@ export default function App() {
             - Clean White Cards (60-30-10 Rule) so medical photography stands out cleanly
            ===================================================================== */}
         {activePage === 'home' && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-10">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
@@ -2327,7 +2356,7 @@ export default function App() {
             - Clean 60-30-10 Split Surface (Clinical Slate Info + Crisp White Form)
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'contact') && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
+          <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-12">
             {/* Strategic Direct Booking Block */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -2700,7 +2729,7 @@ export default function App() {
                 ? 'Questions fréquentes et couverture cardiologique à Douala et au Cameroun'
                 : 'Frequently Asked Questions and Cardiology Coverage in Douala & Cameroon'
             }
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-8"
+            className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-8"
           >
             <div className="bg-white rounded-3xl p-6 sm:p-10 section-hover-border space-y-8">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -2889,7 +2918,7 @@ export default function App() {
           SECTION 10: FOOTER MÉDICAL PREMIUM (DISPOSITION SANS CHEVAUCHEMENT AVEC URGENCE)
          ===================================================================== */}
       <footer className="bg-[#0F172A] text-white pt-16 pb-24 sm:pb-20 border-t border-slate-800 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
             {/* Brand Column (4 cols) */}
             <div className="lg:col-span-4 space-y-4">

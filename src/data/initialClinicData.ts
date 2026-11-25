@@ -173,7 +173,7 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     en: 'It specifically offers continuous monitoring of hypertension, heart rhythm disorders, heart failure, specialized sleep apnea screening, as well as systematic corporate medical check-ups and targeted cardiovascular screening campaigns.',
   },
   logoUrl: '/assets/branding/logo-paris16.png',
-  doctorPortraitUrl: '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg',
+  doctorPortraitUrl: '/assets/images/dr_annick_tcham_portrait.jpg',
 
   explorations: [
     {

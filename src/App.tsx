@@ -376,7 +376,11 @@ export default function App() {
     const pageTitle = currentSeo.title[lang];
     const pageDesc = currentSeo.description[lang];
     const pageKeywords = currentSeo.keywords[lang];
-    const canonicalUrl = `https://cabinetm-dicaldecardiologieparis-16.vercel.app${getPathForPage(activePage)}`;
+    const baseUrl =
+      typeof window !== 'undefined' && window.location.origin
+        ? window.location.origin
+        : 'https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app';
+    const canonicalUrl = `${baseUrl}${getPathForPage(activePage)}`;
 
     document.title = pageTitle;
     document.documentElement.lang = lang === 'fr' ? 'fr-CM' : 'en';
@@ -409,6 +413,10 @@ export default function App() {
     if (canonicalLink) {
       canonicalLink.href = canonicalUrl;
     }
+    const alternateHreflangs = document.querySelectorAll('link[rel="alternate"][hreflang]');
+    alternateHreflangs.forEach((el) => {
+      (el as HTMLLinkElement).href = canonicalUrl;
+    });
   }, [activePage, lang]);
 
   const openBookingWithSubject = (subject = '') => {

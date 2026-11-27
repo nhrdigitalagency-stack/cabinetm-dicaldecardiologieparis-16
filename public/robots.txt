@@ -1,5 +1,5 @@
 # Robots.txt — Cabinet Médical de Cardiologie Paris 16
-# Dr Annick TCHAM · Douala (Bonapriso), Cameroun
+# Dr Annick TCHAM, DR MICHEL NLEND, DR ALEX LEFANG · Douala (Bonapriso), Cameroun
 # https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app
 
 User-agent: *
@@ -11,6 +11,7 @@ Allow: /pathologies
 Allow: /actualites-sante
 Allow: /avis-patients
 Allow: /contact
+Allow: /rendez-vous
 Allow: /assets/
 Allow: /sitemap.xml
 
@@ -34,5 +35,30 @@ Allow: /*.svg$
 User-agent: Bingbot
 Allow: /
 
-# XML Sitemap
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# XML Sitemaps
 Sitemap: https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/sitemap.xml
+Sitemap: /sitemap.xml

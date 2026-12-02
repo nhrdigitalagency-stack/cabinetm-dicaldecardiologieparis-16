@@ -5,16 +5,18 @@ export const EQUIPMENT_IMAGES = {
   ecgHolter: '/assets/images/ecg_holter_device_1794470525624.jpg',
   holterWearable: '/assets/images/holter_ecg_wearable_1794561605267.jpg',
   echoDoppler: '/assets/images/echo_doppler_scanner_1794470527211.jpg',
-  etoProbe: '/assets/images/eto_transesophageal_probe_1794561607480.jpg',
   vascularDoppler: '/assets/images/vascular_doppler_carotid_1794561608731.jpg',
-  mapa: '/assets/images/mapa_blood_pressure_1794470528253.jpg',
+  mapa: '/assets/images/mapa_holter_tensionnel_cabinet.jpg',
+  mapaMonitor: '/assets/images/mapa_blood_pressure_1794470528253.jpg',
   stressTest: '/assets/images/plateau_technique_epreuve_effort_ecg.jpg',
   stressBike: '/assets/images/velo_ergometrique_epreuve_effort.jpg',
-  polygraphy: '/assets/images/sleep_apnea_polygraphy_1794470532108.jpg',
+  stressErgometer: '/assets/images/stress_test_ergometer_1794470530593.jpg',
+  polygraphy: '/assets/images/polygraphie_sleep_fairy_cabinet.jpg',
+  sleepEditorial: '/assets/images/sleep_apnea_editorial_screening.jpg',
   hypertensionConsult: '/assets/images/hypertension_heart_consultation_1794561611506.jpg',
   clinicInterior: '/assets/images/salle_attente_accueil_paris16.jpg',
+  diagnosticWing: '/assets/images/cardiology_clinic_interior_1794561610577.jpg',
   clinicSign: '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg',
-  waitingRoom: '/assets/images/salle_attente_accueil_paris16.jpg',
 };
 
 interface IllustrationProps {
@@ -77,15 +79,6 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
           objectPos: 'object-center',
           icon: Stethoscope,
         };
-      case 'eto':
-        return {
-          src: EQUIPMENT_IMAGES.etoProbe,
-          alt: 'Système d’échographie trans-œsophagienne haute résolution (ETO)',
-          badge: 'Imagerie ETO HD',
-          sub: 'Sonde multiplan haute précision',
-          objectPos: 'object-center',
-          icon: Stethoscope,
-        };
       case 'vascular':
         return {
           src: EQUIPMENT_IMAGES.vascularDoppler,
@@ -103,6 +96,33 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
           sub: 'Cyclo-ergomètre & monitoring ECG',
           objectPos: 'object-center',
           icon: HeartPulse,
+        };
+      case 'stress-ergometer':
+        return {
+          src: EQUIPMENT_IMAGES.stressErgometer,
+          alt: 'Surveillance télémétrique ECG à l’effort sur cyclo-ergomètre',
+          badge: 'Cardiologie d’Effort',
+          sub: 'Monitorage ECG continu à l’effort',
+          objectPos: 'object-center',
+          icon: HeartPulse,
+        };
+      case 'sleep-apnea-editorial':
+        return {
+          src: EQUIPMENT_IMAGES.sleepEditorial,
+          alt: 'Dépistage nocturne de l’apnée du sommeil par oxymétrie et polygraphie ventilatoire',
+          badge: 'Dépistage Nocturne SAOS',
+          sub: 'Sommeil & Prévention Cardiovasculaire',
+          objectPos: 'object-center',
+          icon: Moon,
+        };
+      case 'diagnostic-wing':
+        return {
+          src: EQUIPMENT_IMAGES.diagnosticWing,
+          alt: 'Plateau technique complet et espace de diagnostic cardiologique à Bonapriso',
+          badge: 'Plateau Technique Unifié',
+          sub: 'Bilan complet le même jour',
+          objectPos: 'object-center',
+          icon: Stethoscope,
         };
       case 'clinic-interior':
       case 'waiting-room':

@@ -124,23 +124,7 @@
   box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.08);
 }
 
-/* 4. Signature Progressive Draw Animation */
-@keyframes drawSignature {
-  0% {
-    stroke-dashoffset: 600;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-signature-draw {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  animation: drawSignature 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* 5. Subtle Pulse for Emergency CTA Only */
+/* 4. Subtle Pulse for Emergency CTA Only */
 @keyframes urgentPulse {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(220, 20, 28, 0.35), 0 10px 24px -6px rgba(220, 20, 28, 0.35);

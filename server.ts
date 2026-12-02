@@ -11,6 +11,7 @@ import {
   ClinicSiteData,
   TestimonialItem,
   AppointmentItem,
+  normalizeClinicSiteData,
 } from './src/data/initialClinicData.ts';
 
 const PORT = 3000;
@@ -70,10 +71,10 @@ function ensureRichArticles(data: ClinicSiteData): ClinicSiteData {
       merged.push(def);
     }
   }
-  return {
+  return normalizeClinicSiteData({
     ...data,
     articles: merged,
-  };
+  });
 }
 
 function loadLocalStore(): LocalStore {

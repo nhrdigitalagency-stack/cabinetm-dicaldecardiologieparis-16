@@ -180,8 +180,8 @@ export const BonaprisoMap: React.FC<BonaprisoMapProps> = ({ siteData, lang, onBo
               </div>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
                 {lang === 'fr'
-                  ? 'Destination : Fin rue pavée de l’École publique de Bonapriso, groupe 1.'
-                  : 'Destination: End of paved street of Bonapriso Public School, Group 1.'}
+                  ? 'Destination : Fin rue pavée de l’École publique de Bonapriso, groupe 1 (garçon).'
+                  : 'Destination: End of paved street of Bonapriso Public School, Group 1 (garçon).'}
               </p>
             </div>
           </div>

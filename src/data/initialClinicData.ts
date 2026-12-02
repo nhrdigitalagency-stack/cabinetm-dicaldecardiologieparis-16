@@ -141,12 +141,12 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
   whatsappNumber: '237693447810',
   email: 'cmc.annicktcham@gmail.com',
   addressFull: {
-    fr: 'Fin rue pavée de l’École publique de Bonapriso, groupe 1, à proximité de l’École publique de Bonapriso, Douala.',
-    en: 'End of paved street of Bonapriso Public School, Group 1, near Bonapriso Public School, Douala.',
+    fr: 'Fin rue pavée de l’École publique de Bonapriso, groupe 1 (garçon), à proximité de l’École publique de Bonapriso, Douala.',
+    en: 'End of paved street of Bonapriso Public School, Group 1 (garçon), near Bonapriso Public School, Douala.',
   },
   addressShort: {
-    fr: 'Fin rue pavée de l’École publique de Bonapriso, groupe 1.',
-    en: 'End of paved street of Bonapriso Public School, Group 1.',
+    fr: 'Fin rue pavée de l’École publique de Bonapriso, groupe 1 (garçon).',
+    en: 'End of paved street of Bonapriso Public School, Group 1 (garçon).',
   },
   sloganPrimary: {
     fr: 'La Santé, Notre Priorité.',
@@ -165,8 +165,8 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     en: 'Sleep apnea significantly increases the risk of resistant high blood pressure, arrhythmia, and stroke. Our clinic performs complete respiratory polygraphy for an accurate diagnosis.',
   },
   synthesisParagraph1: {
-    fr: "Le Cabinet Médical de Cardiologie Paris 16, dirigé par le Dr Annick TCHAM, cardiologue, est spécialisé dans la prise en charge des maladies cardiovasculaires et la réalisation d'explorations cardiologiques.",
-    en: 'The Paris 16 Cardiology Medical Practice, led by Dr Annick TCHAM, cardiologist, specializes in the management of cardiovascular diseases and comprehensive cardiological explorations.',
+    fr: "Le Cabinet Médical de Cardiologie Paris 16 est spécialisé dans la prise en charge des maladies cardiovasculaires. Il est dirigé par le Dr Annick TCHAM qui s'appuie sur l'ensemble du personnel soignant constitué du Dr Alex LEFANG, Dr Michel NLEND, Mme NOUFACK Mireille et Mlle KENGNI Larissa pour vous assurer un suivi de qualité.",
+    en: 'The Paris 16 Cardiology Medical Practice specializes in the management of cardiovascular diseases. It is led by Dr Annick TCHAM, who relies on the entire medical team composed of Dr Alex LEFANG, Dr Michel NLEND, Mrs. NOUFACK Mireille, and Ms. KENGNI Larissa to ensure high-quality follow-up care.',
   },
   synthesisParagraph2: {
     fr: "Il propose notamment le suivi de l'hypertension artérielle, des troubles du rythme cardiaque, de l'insuffisance cardiaque, le dépistage de l'apnée du sommeil, ainsi que la réalisation de visites médicales systématiques d'entreprise et de campagnes ciblées de dépistage cardiovasculaire.",
@@ -313,42 +313,8 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
       illustrationType: 'echo-doppler',
     },
     {
-      id: 'echographie-trans-oesophagienne',
-      number: '05',
-      title: {
-        fr: 'Échographie trans-œsophagienne',
-        en: 'Transesophageal Echocardiography (TEE)',
-      },
-      shortDesc: {
-        fr: 'Exploration ultrasonore approfondie des structures fines du cœur et des valves.',
-        en: 'In-depth ultrasound exploration of fine cardiac structures and valves.',
-      },
-      details: {
-        fr: "L'échographie trans-œsophagienne (ETO) offre des images d'une netteté exceptionnelle des oreillettes, des valves cardiaques et de l'aorte thoracique. Elle est indispensable dans le bilan d'AVC d'origine cardiaque, d'endocardite ou avant certaines interventions.",
-        en: 'Transesophageal echocardiography (TEE) provides ultra-high-resolution images of the atria, heart valves, and thoracic aorta. It is essential when investigating cardioembolic stroke, endocarditis, or complex valve disease.',
-      },
-      duration: {
-        fr: '30 minutes · Surveillance dédiée',
-        en: '30 minutes · Dedicated monitoring',
-      },
-      preparation: {
-        fr: 'Être strictement à jeun (solides et liquides) au moins 6 heures avant l’examen.',
-        en: 'Strict fasting (no food or liquids) for at least 6 hours prior to the exam.',
-      },
-      sameDay: false,
-      badgeText: {
-        fr: 'Sur Programmation',
-        en: 'Scheduled Procedure',
-      },
-      resultTiming: {
-        fr: 'Examen réalisé sur programmation dédiée avec remise du compte-rendu le jour de l’examen.',
-        en: 'Scheduled procedure with medical report delivered the day of the exam.',
-      },
-      illustrationType: 'eto',
-    },
-    {
       id: 'echo-doppler-vasculaire',
-      number: '06',
+      number: '05',
       title: {
         fr: 'Écho-Doppler vasculaire',
         en: 'Vascular Doppler Ultrasound (Arteries & Veins)',
@@ -382,7 +348,7 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     },
     {
       id: 'epreuve-effort',
-      number: '07',
+      number: '06',
       title: {
         fr: 'Épreuve d’effort',
         en: 'Cardiac Stress Test (Exercise ECG)',
@@ -416,7 +382,7 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     },
     {
       id: 'polygraphie-ventilatoire',
-      number: '08',
+      number: '07',
       title: {
         fr: 'Polygraphie ventilatoire',
         en: 'Nocturnal Respiratory Polygraphy (Sleep Apnea)',
@@ -589,8 +555,8 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
         en: 'Investigation of cardiac causes of stroke (embolic arrhythmia, thrombus, PFO).',
       },
       details: {
-        fr: 'Près d’un tiers des accidents vasculaires cérébraux (AVC) ont une origine cardiaque, souvent liée à une fibrillation atriale silencieuse ou une anomalie intracardiaque. Nous réalisons le Holter ECG, l’écho-Doppler des troncs supra-aortiques et l’échographie trans-œsophagienne.',
-        en: 'Nearly one-third of strokes originate in the heart, often linked to silent atrial fibrillation or intracardiac anomalies. We perform Holter ECG, supra-aortic Doppler ultrasound, and transesophageal echocardiography.',
+        fr: 'Près d’un tiers des accidents vasculaires cérébraux (AVC) ont une origine cardiaque, souvent liée à une fibrillation atriale silencieuse ou une anomalie intracardiaque. Nous réalisons le Holter ECG et l’écho-Doppler des troncs supra-aortiques.',
+        en: 'Nearly one-third of strokes originate in the heart, often linked to silent atrial fibrillation or intracardiac anomalies. We perform Holter ECG and supra-aortic Doppler ultrasound.',
       },
       symptoms: {
         fr: 'Faiblesse brutale d’un côté du corps, trouble de la parole, baisse soudaine de la vision.',
@@ -884,8 +850,8 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     {
       id: 'ecole-publique-bonapriso',
       name: {
-        fr: 'École publique de Bonapriso (Fin rue pavée, Groupe 1)',
-        en: 'Bonapriso Public School (End of paved street, Group 1)',
+        fr: 'École publique de Bonapriso (Fin rue pavée, Groupe 1 - garçon)',
+        en: 'Bonapriso Public School (End of paved street, Group 1 - garçon)',
       },
       zone: 'Proximité immédiate du Cabinet',
       coordinates: { x: 52, y: 46 },
@@ -1014,6 +980,43 @@ export const INITIAL_CLINIC_DATA: ClinicSiteData = {
     },
   ],
 };
+
+/** Ensure legacy/cached CMS addresses that mention Groupe 1 include the "(garçon)" specifier. */
+function appendGarconToGroupOne(text: string): string {
+  if (!text || /gar[cç]on/i.test(text)) return text;
+  if (/groupe\s*1\)/i.test(text) || /group\s*1\)/i.test(text)) {
+    return text.replace(/(groupe\s*1|group\s*1)\)/i, '$1 - garçon)');
+  }
+  return text.replace(/(groupe\s*1|group\s*1)/i, '$1 (garçon)');
+}
+
+/** Normalize cached or remote CMS clinic data so address updates always persist. */
+export function normalizeClinicSiteData(data: ClinicSiteData): ClinicSiteData {
+  return {
+    ...data,
+    addressFull: {
+      fr: appendGarconToGroupOne(data.addressFull.fr),
+      en: appendGarconToGroupOne(data.addressFull.en),
+    },
+    addressShort: {
+      fr: appendGarconToGroupOne(data.addressShort.fr),
+      en: appendGarconToGroupOne(data.addressShort.en),
+    },
+    landmarks: Array.isArray(data.landmarks)
+      ? data.landmarks.map((lm) =>
+          lm.id === 'ecole-publique-bonapriso'
+            ? {
+                ...lm,
+                name: {
+                  fr: appendGarconToGroupOne(lm.name.fr),
+                  en: appendGarconToGroupOne(lm.name.en),
+                },
+              }
+            : lm
+        )
+      : data.landmarks,
+  };
+}
 
 export const INITIAL_TESTIMONIALS: TestimonialItem[] = [
   {

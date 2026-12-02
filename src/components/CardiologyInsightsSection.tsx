@@ -48,19 +48,19 @@ export const CardiologyInsightsSection: React.FC<CardiologyInsightsSectionProps>
   ): string => {
     switch (illustrationType) {
       case 'sleep-apnea':
-        return 'polygraphy';
+        return 'sleep-apnea-editorial';
       case 'hypertension':
         return 'hypertension';
       case 'rhythm':
         return 'holter-ecg';
       case 'stress-test':
-        return 'stress-test';
+        return 'stress-ergometer';
       case 'vascular':
         return 'vascular';
       case 'checkup':
-        return 'clinic-interior';
+        return 'diagnostic-wing';
       default:
-        return 'echo-doppler';
+        return 'diagnostic-wing';
     }
   };
 

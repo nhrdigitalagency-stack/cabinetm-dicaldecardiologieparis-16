@@ -41,6 +41,7 @@ import {
   ClinicSiteData,
   Language,
   TestimonialItem,
+  normalizeClinicSiteData,
 } from './data/initialClinicData';
 import { ExplorationIllustration, EQUIPMENT_IMAGES } from './components/MedicalIllustrations';
 import { BonaprisoMap } from './components/BonaprisoMap';
@@ -131,8 +132,6 @@ export default function App() {
   const [expandedPathologyId, setExpandedPathologyId] = useState<string | null>('hta');
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>('ecg');
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
-  const [section2ImageTab, setSection2ImageTab] = useState<'doctor' | 'sign' | 'suite'>('doctor');
-  const [stressViewBike, setStressViewBike] = useState(false);
 
   // Inline Strategic Appointment Section state (Section 9)
   const doctorOptions =
@@ -223,7 +222,7 @@ export default function App() {
         if (res.ok) {
           const data = await res.json();
           if (!mounted || !data) return;
-          if (data.siteData) setSiteData(data.siteData);
+          if (data.siteData) setSiteData(normalizeClinicSiteData(data.siteData));
           if (Array.isArray(data.testimonials) && data.testimonials.length > 0) {
             mergeAndSetTestimonials(data.testimonials);
           }
@@ -244,7 +243,7 @@ export default function App() {
         if (sanityRes.ok && mounted) {
           const sData = await sanityRes.json();
           if (sData.result?.config?.payload) {
-            setSiteData(sData.result.config.payload);
+            setSiteData(normalizeClinicSiteData(sData.result.config.payload));
           }
           if (Array.isArray(sData.result?.testimonials) && sData.result.testimonials.length > 0) {
             mergeAndSetTestimonials(sData.result.testimonials);
@@ -362,8 +361,8 @@ export default function App() {
           en: 'Bonapriso Douala Map & Cardiologist Appointment Cameroon (+237 693 44 78 10)',
         },
         description: {
-          fr: 'Cabinet de cardiologie situé fin rue pavée de l’École publique de Bonapriso, Douala. Contact direct WhatsApp/Tél : +237 693 44 78 10. Prise de rendez-vous en ligne.',
-          en: 'Cardiology clinic located in Bonapriso, Douala. Direct contact WhatsApp/Phone: +237 693 44 78 10. Online booking and emergency consultations.',
+          fr: 'Cabinet de cardiologie situé fin rue pavée de l’École publique de Bonapriso, groupe 1 (garçon), Douala. Contact direct WhatsApp/Tél : +237 693 44 78 10. Prise de rendez-vous en ligne.',
+          en: 'Cardiology clinic located at the end of the paved street of Bonapriso Public School, Group 1 (garçon), Douala. Direct contact WhatsApp/Phone: +237 693 44 78 10. Online booking and emergency consultations.',
         },
         keywords: {
           fr: 'adresse cardiologue Douala, plan Bonapriso cardiologie, numéro cardiologue Cameroun, rendez-vous Dr Annick TCHAM, urgence cardiologique Douala',
@@ -892,8 +891,8 @@ export default function App() {
                         : 'Meet Dr Annick TCHAM & Our Practice')}
                     {activePage === 'explorations' &&
                       (lang === 'fr'
-                        ? 'Technologies & 8 Explorations Cardiologiques'
-                        : 'Medical Technologies & 8 Cardiac Explorations')}
+                        ? 'Technologies & 7 Explorations Cardiologiques'
+                        : 'Medical Technologies & 7 Cardiac Explorations')}
                     {activePage === 'pathologies' &&
                       (lang === 'fr'
                         ? 'Spécialités Médicales & 8 Pathologies Prises en Charge'
@@ -1030,8 +1029,8 @@ export default function App() {
                       <Stethoscope className="w-4 h-4 text-sky-300 shrink-0" />
                       <span>
                         {lang === 'fr'
-                          ? '8 Explorations Sur Place'
-                          : '8 On-Site Explorations'}
+                          ? '7 Explorations Sur Place'
+                          : '7 On-Site Explorations'}
                       </span>
                     </a>
                   </div>
@@ -1134,260 +1133,90 @@ export default function App() {
 
         {/* =====================================================================
             SECTION 2: PRÉSENTATION DU MÉDECIN (DR ANNICK TCHAM)
-            - Image Clip Reveal, Scroll Parallax, Word-by-Word Text Mask Reveal, Signature Reveal
+            - Cadre photo retiré temporairement en attendant la photo de l'équipe
+            - Word-by-Word Text Mask Reveal & 4 Pillars
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'about') && (
           <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20">
             <div className="bg-white rounded-3xl p-5 sm:p-10 lg:p-12 section-hover-border">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                {/* Clinic / Facility Portrait with Clip Reveal & Clean Editorial Caption Footer */}
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="lg:col-span-5"
-                >
-                  <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white group flex flex-col">
-                    <div className="overflow-hidden h-[360px] sm:h-[440px] bg-slate-100 relative">
-                      <img
-                        src={
-                          section2ImageTab === 'doctor'
-                            ? '/assets/images/dr_annick_tcham_portrait.jpg'
-                            : section2ImageTab === 'sign'
-                              ? '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg'
-                              : '/assets/images/plateau_technique_epreuve_effort_ecg.jpg'
-                        }
-                        alt={
-                          section2ImageTab === 'doctor'
-                            ? `${siteData.doctorName} — ${siteData.specialty[lang]}`
-                            : section2ImageTab === 'sign'
-                              ? 'Cabinet Médical de Cardiologie Paris 16 — Enseigne Officielle Bonapriso'
-                              : 'Plateau Technique & Salle d’Épreuve d’Effort — Cabinet Paris 16'
-                        }
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none" />
-
-                      {/* Top Badges / View Toggle Buttons */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5 z-10">
-                        <span className="px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[10px] font-bold border border-white/20 shadow-xs">
-                          {section2ImageTab === 'doctor'
-                            ? (lang === 'fr' ? 'Médecin Spécialiste' : 'Cardiologist')
-                            : section2ImageTab === 'sign'
-                              ? (lang === 'fr' ? 'Enseigne Officielle' : 'Official Clinic Sign')
-                              : (lang === 'fr' ? 'Salle d’Examens' : 'Exam Suite')}
-                        </span>
-                        <div className="flex items-center bg-slate-900/85 backdrop-blur-md p-1 rounded-full border border-white/20 shadow-xs gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setSection2ImageTab('doctor')}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
-                              section2ImageTab === 'doctor'
-                                ? 'bg-[#0052CC] text-white shadow-xs'
-                                : 'text-slate-300 hover:text-white'
-                            }`}
-                            aria-label="Voir le portrait du Dr Annick Tcham"
-                          >
-                            Dr Tcham
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSection2ImageTab('sign')}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
-                              section2ImageTab === 'sign'
-                                ? 'bg-[#0052CC] text-white shadow-xs'
-                                : 'text-slate-300 hover:text-white'
-                            }`}
-                            aria-label="Voir l'enseigne officielle"
-                          >
-                            {lang === 'fr' ? 'Enseigne' : 'Sign'}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSection2ImageTab('suite')}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
-                              section2ImageTab === 'suite'
-                                ? 'bg-[#0052CC] text-white shadow-xs'
-                                : 'text-slate-300 hover:text-white'
-                            }`}
-                            aria-label="Voir le plateau technique"
-                          >
-                            {lang === 'fr' ? 'Plateau' : 'Suite'}
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Bottom Banner overlay on image */}
-                      <div className="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
-                        <div className="text-[10px] font-mono tracking-wider text-sky-300 font-bold uppercase">
-                          {section2ImageTab === 'doctor'
-                            ? `${siteData.specialty[lang]} · Bonapriso Douala`
-                            : section2ImageTab === 'sign'
-                              ? 'Bonapriso, Douala · (+237) 693 447 810'
-                              : (lang === 'fr' ? 'Cyclo-ergomètre & ECG 12D' : 'Medical Ergometer & ECG')}
-                        </div>
-                        <div className="text-xs font-extrabold drop-shadow-sm">
-                          {section2ImageTab === 'doctor'
-                            ? siteData.doctorName
-                            : section2ImageTab === 'sign'
-                              ? (lang === 'fr'
-                                  ? '« La santé notre priorité, le professionnalisme notre obligation »'
-                                  : '“Your Health, Our Priority · Professionalism, Our Obligation”')
-                              : (lang === 'fr'
-                                  ? 'Examens & Dépistages sur place le jour même'
-                                  : 'Same-day on-site cardiac examinations')}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="bg-slate-50 p-5 text-[#0F172A] border-t border-slate-200/80">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#0052CC] block">
-                        {section2ImageTab === 'doctor'
-                          ? `${siteData.specialty[lang]} · Bonapriso, Douala`
-                          : section2ImageTab === 'sign'
-                            ? (lang === 'fr'
-                                ? 'Cabinet Médical · Bonapriso, Douala'
-                                : 'Medical Practice · Bonapriso, Douala')
-                            : (lang === 'fr'
-                                ? 'Plateau Technique & Consultations · Bonapriso'
-                                : 'Diagnostic Platform & Consultations · Bonapriso')}
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-extrabold mt-0.5 text-[#0F172A]">
-                        {section2ImageTab === 'doctor'
-                          ? siteData.doctorName
-                          : section2ImageTab === 'sign'
-                            ? siteData.clinicName[lang]
-                            : (lang === 'fr'
-                                ? 'Salle d’Explorations & d’Épreuve d’Effort'
-                                : 'Cardiac Explorations & Stress Test Suite')}
-                      </h3>
-                      <p className="text-xs text-slate-600 mt-1">
-                        {section2ImageTab === 'doctor'
-                          ? siteData.clinicName[lang]
-                          : section2ImageTab === 'sign'
-                            ? (lang === 'fr'
-                                ? 'Cabinet de cardiologie dirigé par le Dr Annick TCHAM · Tél : (+237) 693 447 810'
-                                : 'Cardiology practice led by Dr Annick TCHAM · Tel: (+237) 693 447 810')
-                            : (lang === 'fr'
-                                ? 'Épreuve d’effort continue, ECG 12 dérivations, Holter et suivi tensionnel'
-                                : 'Continuous exercise stress testing, 12-lead ECG, Holter and blood pressure care')}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Word-by-Word Presentation, 4 Pillars & Progressive Signature Draw (7 cols) */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
-                      {lang === 'fr'
-                        ? 'SECTION 02 · PRÉSENTATION DU MÉDECIN & ENGAGEMENT'
-                        : 'SECTION 02 · PHYSICIAN PROFILE & COMMITMENT'}
-                    </p>
-                    <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-1 tracking-tight">
-                      {siteData.doctorName},{' '}
-                      <span className="text-[#0052CC]">{siteData.specialty[lang]}</span>
-                    </h2>
-                  </div>
-
-                  {/* Word-by-Word Text Mask Reveal — Always 100% visible */}
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    {bioWords.map((word, idx) => (
-                      <motion.span
-                        key={idx}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.6) }}
-                        className="inline-block mr-1.5"
-                      >
-                        {word}
-                      </motion.span>
-                    ))}
+              {/* Word-by-Word Presentation & 4 Pillars */}
+              <div className="space-y-6">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
+                    {lang === 'fr'
+                      ? 'SECTION 02 · PRÉSENTATION DU MÉDECIN & ENGAGEMENT'
+                      : 'SECTION 02 · PHYSICIAN PROFILE & COMMITMENT'}
                   </p>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-1 tracking-tight">
+                    {siteData.doctorName},{' '}
+                    <span className="text-[#0052CC]">{siteData.specialty[lang]}</span>
+                  </h2>
+                </div>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {siteData.synthesisParagraph2[lang]}
-                  </p>
-
-                  {/* The 4 Differentiators ("Notre Particularité") — Clean 60-30-10 surfaces with Blue Neon Hover */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    {siteData.particularities.map((part, i) => (
-                      <motion.div
-                        key={part.id}
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.35, delay: i * 0.08 }}
-                        className="p-4 rounded-2xl bg-white/90 neon-blue-card"
-                      >
-                        <div className="flex items-center gap-3 mb-2">
-                          <div className="w-9 h-9 rounded-xl bg-[#F0F6FF] text-[#0052CC] border border-blue-100 flex items-center justify-center shrink-0">
-                            {getParticularityIcon(part.iconName)}
-                          </div>
-                          <div>
-                            <h4 className="text-sm font-bold text-[#0F172A]">
-                              {part.title[lang]}
-                            </h4>
-                            <p className="text-[11px] font-semibold text-[#0052CC]">
-                              {part.subtitle[lang]}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="text-xs text-slate-600 leading-relaxed">
-                          {part.description[lang]}
-                        </p>
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Progressive SVG Signature Reveal + CTA */}
-                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                    <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        {lang === 'fr' ? 'Signature Médicale Officielle' : 'Official Medical Signature'}
-                      </div>
-                      <svg viewBox="0 0 260 56" className="w-52 h-12 mt-1" fill="none">
-                        <path
-                          d="M12 40 C28 14, 44 12, 52 38 C58 22, 74 18, 86 34 C98 46, 118 14, 134 26 C148 36, 162 20, 184 28 C204 34, 225 18, 248 24"
-                          stroke="#0052CC"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          className="animate-signature-draw"
-                        />
-                        <path
-                          d="M42 46 L210 42"
-                          stroke="#94A3B8"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                        />
-                        <text
-                          x="14"
-                          y="52"
-                          fill="#0F172A"
-                          fontSize="10"
-                          fontWeight="600"
-                          fontStyle="italic"
-                        >
-                          Dr Annick TCHAM · Cardiologue Paris 16
-                        </text>
-                      </svg>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => openBookingWithSubject()}
-                      className="px-6 py-3.5 rounded-full bg-[#0052CC] hover:bg-[#061B49] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                {/* Word-by-Word Text Mask Reveal — Always 100% visible */}
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl">
+                  {bioWords.map((word, idx) => (
+                    <motion.span
+                      key={idx}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.6) }}
+                      className="inline-block mr-1.5"
                     >
-                      <span>
-                        {lang === 'fr'
-                          ? 'Prendre RDV avec le Dr TCHAM'
-                          : 'Book with Dr TCHAM'}
-                      </span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
+                      {word}
+                    </motion.span>
+                  ))}
+                </p>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-4xl">
+                  {siteData.synthesisParagraph2[lang]}
+                </p>
+
+                {/* The 4 Differentiators ("Notre Particularité") — Clean 60-30-10 surfaces with Blue Neon Hover */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                  {siteData.particularities.map((part, i) => (
+                    <motion.div
+                      key={part.id}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: i * 0.08 }}
+                      className="p-4 rounded-2xl bg-white/90 neon-blue-card"
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-9 h-9 rounded-xl bg-[#F0F6FF] text-[#0052CC] border border-blue-100 flex items-center justify-center shrink-0">
+                          {getParticularityIcon(part.iconName)}
+                        </div>
+                        <div>
+                          <h4 className="text-sm font-bold text-[#0F172A]">
+                            {part.title[lang]}
+                          </h4>
+                          <p className="text-[11px] font-semibold text-[#0052CC]">
+                            {part.subtitle[lang]}
+                          </p>
+                        </div>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {part.description[lang]}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* CTA */}
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-start">
+                  <button
+                    type="button"
+                    onClick={() => openBookingWithSubject()}
+                    className="px-6 py-3.5 rounded-full bg-[#0052CC] hover:bg-[#061B49] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {lang === 'fr'
+                        ? 'Prendre RDV avec le Dr TCHAM'
+                        : 'Book with Dr TCHAM'}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             </div>
@@ -1628,7 +1457,7 @@ export default function App() {
         )}
 
         {/* =====================================================================
-            SECTION 5: TECHNOLOGIES & ÉQUIPEMENTS MÉDICAUX (8 EXPLORATIONS)
+            SECTION 5: TECHNOLOGIES & ÉQUIPEMENTS MÉDICAUX (7 EXPLORATIONS)
             - Image Zoom Reveal, Interactive Hotspots & Floating Labels, Sleep Apnea Banner
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'explorations') && (
@@ -1645,8 +1474,8 @@ export default function App() {
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-1 tracking-tight">
                   {lang === 'fr'
-                    ? 'Plateau Technique & 8 Explorations Sur Place'
-                    : 'Diagnostic Platform & 8 On-Site Explorations'}
+                    ? 'Plateau Technique & 7 Explorations Sur Place'
+                    : 'Diagnostic Platform & 7 On-Site Explorations'}
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-3xl leading-relaxed">
                   {lang === 'fr'
@@ -1958,15 +1787,15 @@ export default function App() {
                     progress: 100,
                   },
                   {
-                    number: '08',
+                    number: '07',
                     unit: lang === 'fr' ? 'Explorations' : 'Explorations',
                     title: {
                       fr: 'Examens Cardiologiques Réalisés Sur Place',
                       en: 'Cardiological Exams Performed On-Site',
                     },
                     desc: {
-                      fr: 'ECG, Holter ECG, MAPA, Écho Doppler, ETO, Doppler vasculaire, Effort, Polygraphie.',
-                      en: 'ECG, Holter, ABPM, Echo Doppler, TEE, Vascular Doppler, Stress Test, Polygraphy.',
+                      fr: 'ECG, Holter ECG, MAPA, Écho Doppler, Doppler vasculaire, Effort, Polygraphie.',
+                      en: 'ECG, Holter, ABPM, Echo Doppler, Vascular Doppler, Stress Test, Polygraphy.',
                     },
                     progress: 100,
                   },
@@ -2088,119 +1917,53 @@ export default function App() {
                 className="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#0052CC] text-xs font-bold text-[#0F172A] flex items-center gap-2 self-start cursor-pointer transition-colors"
               >
                 <span>
-                  {lang === 'fr' ? 'Voir les 8 explorations' : 'View All 8 Explorations'}
+                  {lang === 'fr' ? 'Voir les 7 explorations' : 'View All 7 Explorations'}
                 </span>
                 <ArrowRight className="w-4 h-4 text-[#0052CC]" />
               </a>
             </div>
 
-            {/* Equipment Showcase Grid — Clean White Cards + Real Medical Device Photographs */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+            {/* Unique Clinic & Equipment Showcase Grid — Strictly Non-Redundant Real Photographs */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
-                  span: 'lg:col-span-4',
-                  src: EQUIPMENT_IMAGES.echoDoppler,
-                  tag: { fr: 'IMAGERIE CARDIAQUE HD', en: 'HD CARDIAC IMAGING' },
+                  src: EQUIPMENT_IMAGES.clinicSign,
+                  tag: { fr: 'BONAPRISO · DOUALA', en: 'BONAPRISO · DOUALA' },
                   title: {
-                    fr: 'Échocardiographie Doppler Couleur',
-                    en: 'Color Doppler Echocardiography',
+                    fr: 'Façade & Enseigne Officielle du Cabinet',
+                    en: 'Clinic Facade & Official Signage',
                   },
                   desc: {
-                    fr: 'Analyse en temps réel du muscle cardiaque, des valves et des flux intracardiaques sur place.',
-                    en: 'Real-time assessment of heart muscle, valves, and intracardiac blood flow on-site.',
+                    fr: 'Repérez facilement le Cabinet Médical de Cardiologie Paris 16 à la fin de la rue pavée de l’École publique de Bonapriso, groupe 1 (garçon).',
+                    en: 'Easily locate Paris 16 Cardiology Clinic at the end of the paved street of Bonapriso Public School, Group 1 (garçon).',
                   },
+                  subject: 'Consultation Cardiologique Spécialisée',
                 },
                 {
-                  span: 'lg:col-span-4',
-                  src: EQUIPMENT_IMAGES.etoProbe,
-                  tag: { fr: 'SONDE MULTIPLAN HD', en: 'MULTIPLANE TEE PROBE' },
+                  src: EQUIPMENT_IMAGES.mapaMonitor,
+                  tag: { fr: 'MONITORING TENSIONNEL', en: 'AMBULATORY BP' },
                   title: {
-                    fr: 'Échographie Trans-Œsophagienne (ETO)',
-                    en: 'Transesophageal Echocardiography (TEE)',
+                    fr: 'Moniteur Ambulatoire MAPA & Suivi HTA',
+                    en: '24h ABPM Monitor & Hypertension Care',
                   },
                   desc: {
-                    fr: 'Imagerie ultrasonore haute précision des valves cardiaques et des cavités auriculaires.',
-                    en: 'High-precision ultrasound imaging of heart valves and atrial chambers.',
+                    fr: 'Dispositif médical léger calibré pour un suivi tensionnel précis sur 24 heures, de jour comme de nuit.',
+                    en: 'Lightweight calibrated medical unit for accurate 24-hour day and night blood pressure profiling.',
                   },
+                  subject: 'Holter tensionnel (MAPA)',
                 },
                 {
-                  span: 'lg:col-span-4',
-                  src: EQUIPMENT_IMAGES.vascularDoppler,
-                  tag: { fr: 'ARTÈRES & VEINES', en: 'ARTERIES & VEINS' },
+                  src: EQUIPMENT_IMAGES.stressBike,
+                  tag: { fr: 'SALLE D’EFFORT RÉELLE', en: 'STRESS TEST SUITE' },
                   title: {
-                    fr: 'Écho-Doppler Vasculaire (Carotides & Membres)',
-                    en: 'Vascular Color Doppler (Carotid & Limbs)',
+                    fr: 'Cyclo-Ergomètre Médical de Précision',
+                    en: 'Precision Medical Exercise Ergometer',
                   },
                   desc: {
-                    fr: 'Dépistage des sténoses carotidiennes, prévention des AVC et exploration veineuse et artérielle.',
-                    en: 'Carotid stenosis screening, stroke prevention, and venous/arterial exploration.',
+                    fr: 'Équipement installé au cabinet pour évaluer l’adaptation cardiaque et coronarienne à l’effort en toute sécurité.',
+                    en: 'On-site medical ergometer to safely evaluate cardiac and coronary performance during progressive exercise.',
                   },
-                },
-                {
-                  span: 'lg:col-span-4',
-                  src: EQUIPMENT_IMAGES.ecgHolter,
-                  tag: { fr: 'ÉLECTROCARDIOGRAPHIE', en: '12-LEAD ECG' },
-                  title: {
-                    fr: 'ECG Numérique 12 Dérivations',
-                    en: 'Digital 12-Lead Electrocardiogram',
-                  },
-                  desc: {
-                    fr: 'Tracé immédiat au repos pour détecter troubles du rythme, ischémie et anomalies de conduction.',
-                    en: 'Immediate resting trace to detect arrhythmias, ischemia, and conduction abnormalities.',
-                  },
-                },
-                {
-                  span: 'lg:col-span-4',
-                  src: EQUIPMENT_IMAGES.holterWearable,
-                  tag: { fr: 'RYTHMOLOGIE 24H–72H', en: '24H–72H HOLTER' },
-                  title: {
-                    fr: 'Boîtier Holter ECG Portable (24h–72h)',
-                    en: 'Wearable 24h–72h Holter ECG Recorder',
-                  },
-                  desc: {
-                    fr: 'Enregistrement continu jour et nuit des palpitations et arythmies intermittentes.',
-                    en: 'Continuous day-and-night recording of palpitations and intermittent arrhythmias.',
-                  },
-                },
-                {
-                  span: 'lg:col-span-4',
-                  src: EQUIPMENT_IMAGES.mapa,
-                  tag: { fr: 'SUIVI TENSIONNEL', en: 'BLOOD PRESSURE' },
-                  title: {
-                    fr: 'Holter Tensionnel (MAPA 24h)',
-                    en: '24h ABPM Blood Pressure Monitor',
-                  },
-                  desc: {
-                    fr: 'Mesure automatique jour et nuit pour un équilibrage précis de l’hypertension artérielle (HTA).',
-                    en: 'Automated day and night monitoring for accurate hypertension care.',
-                  },
-                },
-                {
-                  span: 'lg:col-span-6',
-                  src: EQUIPMENT_IMAGES.stressTest,
-                  secondarySrc: EQUIPMENT_IMAGES.stressBike,
-                  tag: { fr: 'EXPLORATION FONCTIONNELLE', en: 'EXERCISE CARDIOLOGY' },
-                  title: {
-                    fr: 'Plateau d’Épreuve d’Effort Cardiologique',
-                    en: 'Cardiac Exercise Stress Test Suite',
-                  },
-                  desc: {
-                    fr: 'Installation réelle au cabinet : cyclo-ergomètre médical connecté à une surveillance ECG 12 dérivations continue à l’effort.',
-                    en: 'Real clinic suite: medical ergometer connected to continuous 12-lead exercise ECG telemetry.',
-                  },
-                },
-                {
-                  span: 'lg:col-span-6',
-                  src: EQUIPMENT_IMAGES.polygraphy,
-                  tag: { fr: 'SOMMEIL & CARDIOLOGIE', en: 'SLEEP & HEART CARE' },
-                  title: {
-                    fr: 'Polygraphie Ventilatoire Nocturne (Apnée du Sommeil)',
-                    en: 'Nocturnal Respiratory Polygraphy (Sleep Apnea)',
-                  },
-                  desc: {
-                    fr: 'Vous ronflez ? Vous êtes fatigué au réveil ? Enregistrement nocturne complet à domicile.',
-                    en: 'Snoring or waking up exhausted? Complete overnight home respiratory recording.',
-                  },
+                  subject: 'Épreuve d’effort',
                 },
               ].map((eq, idx) => (
                 <motion.div
@@ -2209,12 +1972,12 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
-                  onClick={() => openBookingWithSubject(eq.title[lang])}
-                  className={`${eq.span} bg-white rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer neon-blue-card`}
+                  onClick={() => openBookingWithSubject(eq.subject)}
+                  className="bg-white rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer neon-blue-card"
                 >
                   <div className="relative h-52 sm:h-60 overflow-hidden bg-slate-100">
                     <img
-                      src={eq.secondarySrc && stressViewBike ? eq.secondarySrc : eq.src}
+                      src={eq.src}
                       alt={eq.title[lang]}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -2223,19 +1986,6 @@ export default function App() {
                     <span className="absolute top-3.5 left-3.5 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs text-[#0F172A] border border-slate-200/80 shadow-2xs">
                       {eq.tag[lang]}
                     </span>
-                    {eq.secondarySrc && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setStressViewBike(!stressViewBike);
-                        }}
-                        className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-slate-900/85 hover:bg-[#0052CC] backdrop-blur-md text-white text-[10px] font-bold border border-white/25 shadow-xs transition-colors flex items-center gap-1 cursor-pointer"
-                        title={lang === 'fr' ? 'Changer de vue (Salle / Vélo)' : 'Toggle view (Suite / Ergometer)'}
-                      >
-                        <span>{stressViewBike ? (lang === 'fr' ? 'Vue Salle' : 'Suite') : (lang === 'fr' ? 'Zoom Vélo' : 'Bike')}</span>
-                      </button>
-                    )}
                   </div>
                   <div className="p-5 sm:p-6 text-[#0F172A] flex-1 flex flex-col justify-between bg-white">
                     <div>
@@ -2778,8 +2528,8 @@ export default function App() {
                         en: 'Where is the Paris 16 Cardiology Medical Practice located in Douala?',
                       },
                       a: {
-                        fr: 'Le cabinet du Dr Annick TCHAM est situé à Bonapriso, Douala (Fin rue pavée de l’École publique de Bonapriso, groupe 1), à proximité immédiate de l’École publique de Bonapriso, de la Rue Njo-Njo, du Casino Marbella, de l’Hôtel de l’Air et du Carrefour Bonadouma Home.',
-                        en: 'Dr Annick TCHAM’s clinic is located in Bonapriso, Douala (End of the paved street of Bonapriso Public School, Group 1), right next to Bonapriso Public School, Rue Njo-Njo, Casino Marbella, and Hôtel de l’Air.',
+                        fr: 'Le cabinet du Dr Annick TCHAM est situé à Bonapriso, Douala (Fin rue pavée de l’École publique de Bonapriso, groupe 1 (garçon)), à proximité immédiate de l’École publique de Bonapriso, de la Rue Njo-Njo, du Casino Marbella, de l’Hôtel de l’Air et du Carrefour Bonadouma Home.',
+                        en: 'Dr Annick TCHAM’s clinic is located in Bonapriso, Douala (End of the paved street of Bonapriso Public School, Group 1 (garçon)), right next to Bonapriso Public School, Rue Njo-Njo, Casino Marbella, and Hôtel de l’Air.',
                       },
                     },
                     {
@@ -2788,8 +2538,8 @@ export default function App() {
                         en: 'Which cardiological exams are performed on-site the same day in Douala?',
                       },
                       a: {
-                        fr: 'Nous réalisons les 8 explorations cardiologiques sur place : ECG 12 dérivations, Holter ECG (24h–72h), Holter tensionnel (MAPA), Échocardiographie Doppler couleur, Échographie trans-œsophagienne (ETO), Écho-Doppler vasculaire, Épreuve d’effort et Polygraphie ventilatoire nocturne.',
-                        en: 'We perform all 8 cardiac explorations on-site: 12-lead ECG, Holter ECG, 24h ABPM Blood Pressure Monitor, Color Doppler Echocardiography, Transesophageal Echocardiography (TEE), Vascular Doppler, Exercise Stress Test, and Nocturnal Respiratory Polygraphy.',
+                        fr: 'Nous réalisons les 7 explorations cardiologiques sur place : ECG 12 dérivations, Holter ECG (24h–72h), Holter tensionnel (MAPA), Échocardiographie Doppler couleur, Écho-Doppler vasculaire, Épreuve d’effort et Polygraphie ventilatoire nocturne.',
+                        en: 'We perform all 7 cardiac explorations on-site: 12-lead ECG, Holter ECG, 24h ABPM Blood Pressure Monitor, Color Doppler Echocardiography, Vascular Doppler, Exercise Stress Test, and Nocturnal Respiratory Polygraphy.',
                       },
                     },
                     {

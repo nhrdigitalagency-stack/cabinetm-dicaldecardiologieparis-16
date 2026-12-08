@@ -28,6 +28,7 @@ interface CardiologyInsightsSectionProps {
   onSelectClinicalItem: (item: SelectedClinicalItem) => void;
   onBookWithSubject: (subject: string) => void;
   onNavigateToSection: (section: 'explorations' | 'pathologies' | 'insights') => void;
+  compact?: boolean;
 }
 
 export const CardiologyInsightsSection: React.FC<CardiologyInsightsSectionProps> = ({
@@ -36,12 +37,11 @@ export const CardiologyInsightsSection: React.FC<CardiologyInsightsSectionProps>
   onSelectClinicalItem,
   onBookWithSubject,
   onNavigateToSection,
+  compact = false,
 }) => {
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [expandedArticleId, setExpandedArticleId] = useState<string | null>(
-    siteData.articles[0]?.id || null
-  );
+  const [expandedArticleId, setExpandedArticleId] = useState<string | null>(null);
 
   const mapArticleIllustration = (
     illustrationType: HealthArticleItem['illustrationType']
@@ -186,50 +186,64 @@ export const CardiologyInsightsSection: React.FC<CardiologyInsightsSectionProps>
           </p>
         </div>
 
-        {/* Search Input */}
-        <div className="relative w-full lg:w-80 shrink-0">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              lang === 'fr'
-                ? 'Rechercher un sujet (HTA, MAPA, apnée, ECG...)'
-                : 'Search topics (BP, ABPM, sleep apnea, ECG...)'
-            }
-            aria-label={lang === 'fr' ? 'Rechercher un article' : 'Search articles'}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#0052CC] shadow-2xs"
-          />
-        </div>
+        {/* Search Input (shown on dedicated Insights view) */}
+        {!compact && (
+          <div className="relative w-full lg:w-80 shrink-0">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                lang === 'fr'
+                  ? 'Rechercher un sujet (HTA, MAPA, apnée, ECG...)'
+                  : 'Search topics (BP, ABPM, sleep apnea, ECG...)'
+              }
+              aria-label={lang === 'fr' ? 'Rechercher un article' : 'Search articles'}
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#0052CC] shadow-2xs"
+            />
+          </div>
+        )}
+        {compact && (
+          <button
+            type="button"
+            onClick={() => onNavigateToSection('insights')}
+            className="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#0052CC] text-xs font-bold text-[#0F172A] flex items-center gap-2 self-start lg:self-end cursor-pointer transition-colors shrink-0"
+          >
+            <span>{lang === 'fr' ? 'Explorer tous les guides' : 'Explore All Guides'}</span>
+            <ArrowRight className="w-4 h-4 text-[#0052CC]" />
+          </button>
+        )}
       </div>
 
       {/* Interactive Segmented Category Filter Bar */}
-      <div
-        role="tablist"
-        aria-label={lang === 'fr' ? 'Catégories Cardiology Insights' : 'Cardiology Insights categories'}
-        className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-2xl border border-slate-200/70 w-fit"
-      >
-        {filterCategories.map((cat) => {
-          const isActive = selectedFilter === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setSelectedFilter(cat.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                isActive
-                  ? 'bg-white text-[#0F172A] shadow-xs border border-slate-200/80'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {cat.label[lang]}
-            </button>
-          );
-        })}
-      </div>
+      {!compact && (
+        <div
+          role="tablist"
+          aria-label={lang === 'fr' ? 'Catégories Cardiology Insights' : 'Cardiology Insights categories'}
+          className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-2xl border border-slate-200/70 w-fit"
+        >
+          {filterCategories.map((cat) => {
+            const isActive = selectedFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedFilter(cat.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? 'bg-white text-[#0F172A] shadow-xs border border-slate-200/80'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {cat.label[lang]}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Articles Grid with Direct Clinic Service Backlinks */}
       <AnimatePresence mode="wait">
@@ -239,7 +253,7 @@ export const CardiologyInsightsSection: React.FC<CardiologyInsightsSectionProps>
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.22 }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6"
         >
           {filteredArticles.map((article, idx) => {
             const linkedExplorations = getLinkedExplorations(article);

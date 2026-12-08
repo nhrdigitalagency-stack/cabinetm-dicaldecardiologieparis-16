@@ -20,8 +20,8 @@ export const LogoSplashLoader: React.FC<LogoSplashLoaderProps> = ({
   useEffect(() => {
     if (!isVisible) return;
 
-    const durationMs = 3000; // Exactement 3 secondes
-    const intervalMs = 30;
+    const durationMs = 750; // Transition rapide et non bloquante
+    const intervalMs = 25;
     const startTime = Date.now();
 
     const timer = setInterval(() => {
@@ -54,12 +54,11 @@ export const LogoSplashLoader: React.FC<LogoSplashLoaderProps> = ({
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.45, ease: 'easeInOut' },
+            transition: { duration: 0.3, ease: 'easeInOut' },
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 bg-[#061B49] text-white select-none"
-          role="dialog"
-          aria-modal="true"
-          aria-label={siteData.clinicName[lang] || 'Cabinet Médical de Cardiologie Paris 16'}
+          onClick={onComplete}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 bg-[#061B49] text-white select-none cursor-pointer"
+          aria-hidden="true"
         >
           <div className="flex flex-col items-center text-center max-w-md w-full space-y-6">
             {/* Logo Container */}

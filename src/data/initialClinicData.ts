@@ -66,6 +66,7 @@ export interface HealthArticleItem {
 
 export interface TestimonialItem {
   _id: string;
+  id?: string;
   patientName: string;
   patientRole: string;
   serviceUsed: string;
@@ -77,6 +78,7 @@ export interface TestimonialItem {
 
 export interface AppointmentItem {
   _id: string;
+  id?: string;
   patientName: string;
   phone: string;
   email: string;

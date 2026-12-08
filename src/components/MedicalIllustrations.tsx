@@ -3,7 +3,7 @@ import { Activity, HeartPulse, Moon, Stethoscope, Gauge } from 'lucide-react';
 
 export const EQUIPMENT_IMAGES = {
   ecgHolter: '/assets/images/ecg_holter_device_1794470525624.jpg',
-  holterWearable: '/assets/images/holter_ecg_wearable_1794561605267.jpg',
+  holterWearable: '/assets/images/holter_ecg_cabinet_reel.jpg',
   echoDoppler: '/assets/images/echo_doppler_scanner_1794470527211.jpg',
   vascularDoppler: '/assets/images/vascular_doppler_carotid_1794561608731.jpg',
   mapa: '/assets/images/mapa_holter_tensionnel_cabinet.jpg',
@@ -45,10 +45,10 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
       case 'rhythm':
         return {
           src: EQUIPMENT_IMAGES.holterWearable,
-          alt: 'Boîtier Holter ECG numérique portable 24h à 72h',
+          alt: 'Boîtier Holter ECG portable réel du Cabinet Médical de Cardiologie Paris 16 (24h–72h)',
           badge: 'Holter ECG 24h–72h',
           sub: 'Enregistreur continu portable',
-          objectPos: 'object-center',
+          objectPos: 'object-[center_54%]',
           icon: HeartPulse,
         };
       case 'mapa':
@@ -157,6 +157,8 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
         <img
           src={config.src}
           alt={config.alt}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className={`w-full h-full object-cover ${config.objectPos} transition-transform duration-700 ease-out group-hover:scale-105`}

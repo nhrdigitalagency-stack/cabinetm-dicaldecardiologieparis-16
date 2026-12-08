@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Phone,
   Mail,
@@ -44,17 +44,32 @@ import {
   normalizeClinicSiteData,
 } from './data/initialClinicData';
 import { ExplorationIllustration, EQUIPMENT_IMAGES } from './components/MedicalIllustrations';
-import { BonaprisoMap } from './components/BonaprisoMap';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { AdminPortalModal } from './components/AdminPortalModal';
-import { AppointmentModal } from './components/AppointmentModal';
-import {
-  ClinicalDetailModal,
-  SelectedClinicalItem,
-} from './components/ClinicalDetailModal';
+import type { SelectedClinicalItem } from './components/ClinicalDetailModal';
 import { LogoSplashLoader } from './components/LogoSplashLoader';
-import { CardiologyInsightsSection } from './components/CardiologyInsightsSection';
-import { MedicalLottie } from './components/MedicalLottie';
+
+const BonaprisoMap = lazy(() =>
+  import('./components/BonaprisoMap').then((m) => ({ default: m.BonaprisoMap }))
+);
+const TestimonialsSection = lazy(() =>
+  import('./components/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection }))
+);
+const AdminPortalModal = lazy(() =>
+  import('./components/AdminPortalModal').then((m) => ({ default: m.AdminPortalModal }))
+);
+const AppointmentModal = lazy(() =>
+  import('./components/AppointmentModal').then((m) => ({ default: m.AppointmentModal }))
+);
+const ClinicalDetailModal = lazy(() =>
+  import('./components/ClinicalDetailModal').then((m) => ({ default: m.ClinicalDetailModal }))
+);
+const CardiologyInsightsSection = lazy(() =>
+  import('./components/CardiologyInsightsSection').then((m) => ({
+    default: m.CardiologyInsightsSection,
+  }))
+);
+const MedicalLottie = lazy(() =>
+  import('./components/MedicalLottie').then((m) => ({ default: m.MedicalLottie }))
+);
 
 type PageView =
   | 'home'
@@ -123,15 +138,22 @@ export default function App() {
   const [lang, setLang] = useState<Language>('fr');
   const [activePage, setActivePage] = useState<PageView>(() => getPageFromLocation());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isSplashLoading, setIsSplashLoading] = useState(true);
+  const [isSplashLoading, setIsSplashLoading] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return sessionStorage.getItem('paris16_splash_seen') !== '1';
+    } catch {
+      return false;
+    }
+  });
 
   const [siteData, setSiteData] = useState<ClinicSiteData>(INITIAL_CLINIC_DATA);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(INITIAL_TESTIMONIALS);
 
-  // Interactive states for new sections
-  const [expandedPathologyId, setExpandedPathologyId] = useState<string | null>('hta');
-  const [activeHotspotId, setActiveHotspotId] = useState<string | null>('ecg');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
+  // Interactive states for sections (closed by default to prevent visual overload)
+  const [expandedPathologyId, setExpandedPathologyId] = useState<string | null>(null);
+  const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number>(-1);
 
   // Inline Strategic Appointment Section state (Section 9)
   const doctorOptions =
@@ -613,17 +635,18 @@ export default function App() {
     }
   };
 
-  // Word-by-word Text Mask Reveal helper for Doctor Biography (Section 2)
-  const bioWords = siteData.synthesisParagraph1[lang].split(' ');
-
   const handleSplashComplete = () => {
     setIsSplashLoading(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      sessionStorage.setItem('paris16_splash_seen', '1');
+    } catch {
+      // ignore
+    }
   };
 
   return (
     <>
-      {/* 5-SECOND LOGO SPLASH SCREEN WITH IMMERSIVE EXIT PORTAL */}
+      {/* SNAPPY FIRST-VISIT LOGO SPLASH SCREEN */}
       <LogoSplashLoader
         isVisible={isSplashLoading}
         siteData={siteData}
@@ -631,12 +654,8 @@ export default function App() {
         onComplete={handleSplashComplete}
       />
 
-      {/* MAIN APPLICATION CONTAINER — No transform/filter left on root so sticky header & fixed modals work 100% natively */}
-      <div
-        className={`min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] w-full max-w-[100vw] overflow-x-clip transition-opacity duration-700 ${
-          isSplashLoading ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
-      >
+      {/* MAIN APPLICATION CONTAINER — Immediately rendered so FCP/LCP are never blocked */}
+      <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] w-full max-w-[100vw] overflow-x-clip">
         {/* BACKDROP OVERLAY FOR MOBILE & TABLET MENU */}
         <AnimatePresence>
           {mobileMenuOpen && (
@@ -948,6 +967,8 @@ export default function App() {
               <img
                 src="/assets/images/dr_annick_tcham_portrait.jpg"
                 alt={`${siteData.doctorName} — ${siteData.clinicName[lang]}`}
+                fetchPriority="high"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-[center_15%] sm:object-[right_20%] lg:object-[82%_20%] animate-hero-zoom"
               />
@@ -991,17 +1012,19 @@ export default function App() {
                   </h1>
 
                   {/* Live Lottie ECG Monitor Wave & Pulse Inspired by the Official Logo */}
-                  <div className="flex items-center gap-3">
-                    <MedicalLottie variant="heartbeat-pulse" className="w-11 h-11" />
-                    <MedicalLottie variant="ecg-monitor" className="w-48 sm:w-64 h-10" />
-                  </div>
+                  <Suspense fallback={<div className="h-11" />}>
+                    <div className="flex items-center gap-3">
+                      <MedicalLottie variant="heartbeat-pulse" className="w-11 h-11" />
+                      <MedicalLottie variant="ecg-monitor" className="w-48 sm:w-64 h-10" />
+                    </div>
+                  </Suspense>
 
                   <p className="text-base sm:text-xl font-medium text-slate-200 italic">
                     “{siteData.sloganSecondary[lang]}”
                   </p>
 
                   <p className="text-sm sm:text-base text-slate-200/95 leading-relaxed max-w-2xl">
-                    {siteData.synthesisParagraph1[lang]} {siteData.synthesisParagraph2[lang]}
+                    {siteData.synthesisParagraph1[lang]}
                   </p>
 
                   {/* Primary & Secondary Action Buttons — Solid Clinical Blue CTA (10% Accent Rule) */}
@@ -1153,19 +1176,8 @@ export default function App() {
                   </h2>
                 </div>
 
-                {/* Word-by-Word Text Mask Reveal — Always 100% visible */}
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl">
-                  {bioWords.map((word, idx) => (
-                    <motion.span
-                      key={idx}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.6) }}
-                      className="inline-block mr-1.5"
-                    >
-                      {word}
-                    </motion.span>
-                  ))}
+                  {siteData.synthesisParagraph1[lang]}
                 </p>
 
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-4xl">
@@ -1247,10 +1259,28 @@ export default function App() {
                     : 'Click any condition card to expand it and inspect symptoms, prevention, and clinical follow-up.'}
                 </p>
               </div>
+              {activePage === 'home' && (
+                <a
+                  href="/pathologies"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToPage('pathologies');
+                  }}
+                  className="px-4 py-2.5 rounded-full bg-white border border-slate-200 hover:border-[#0052CC] text-xs font-bold text-[#0F172A] flex items-center gap-2 self-start cursor-pointer transition-colors shrink-0"
+                >
+                  <span>
+                    {lang === 'fr' ? 'Voir les 8 pathologies' : 'View All 8 Conditions'}
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#0052CC]" />
+                </a>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {siteData.pathologies.map((pat, idx) => {
+              {(activePage === 'home'
+                ? siteData.pathologies.slice(0, 4)
+                : siteData.pathologies
+              ).map((pat, idx) => {
                 const isExpanded = expandedPathologyId === pat.id;
                 return (
                   <motion.div
@@ -1464,14 +1494,11 @@ export default function App() {
           <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <div className="inline-flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0052CC]">
-                  <MedicalLottie variant="ecg-monitor" className="w-20 h-7" />
-                  <span>
-                    {lang === 'fr'
-                      ? 'SECTION 05 · TECHNOLOGIES & EXPLORATIONS CARDIOLOGIQUES'
-                      : 'SECTION 05 · TECHNOLOGIES & CARDIAC EXPLORATIONS'}
-                  </span>
-                </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
+                  {lang === 'fr'
+                    ? 'SECTION 05 · TECHNOLOGIES & EXPLORATIONS CARDIOLOGIQUES'
+                    : 'SECTION 05 · TECHNOLOGIES & CARDIAC EXPLORATIONS'}
+                </p>
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] mt-1 tracking-tight">
                   {lang === 'fr'
                     ? 'Plateau Technique & 7 Explorations Sur Place'
@@ -1873,19 +1900,21 @@ export default function App() {
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'testimonials') && (
           <section className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20">
-            <TestimonialsSection
-              testimonials={testimonials}
-              siteData={siteData}
-              lang={lang}
-              onTestimonialAdded={(updatedList) => {
-                setTestimonials(updatedList);
-                try {
-                  localStorage.setItem('clinic_persistent_testimonials', JSON.stringify(updatedList));
-                } catch {
-                  // ignore
-                }
-              }}
-            />
+            <Suspense fallback={<div className="h-64 rounded-3xl bg-white border border-slate-200 animate-pulse" />}>
+              <TestimonialsSection
+                testimonials={testimonials}
+                siteData={siteData}
+                lang={lang}
+                onTestimonialAdded={(updatedList) => {
+                  setTestimonials(updatedList);
+                  try {
+                    localStorage.setItem('clinic_persistent_testimonials', JSON.stringify(updatedList));
+                  } catch {
+                    // ignore
+                  }
+                }}
+              />
+            </Suspense>
           </section>
         )}
 
@@ -1979,6 +2008,8 @@ export default function App() {
                     <img
                       src={eq.src}
                       alt={eq.title[lang]}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
@@ -2015,13 +2046,15 @@ export default function App() {
                       ? 'Salle d’attente moderne et espace d’accueil du Cabinet Médical de Cardiologie Paris 16 à Bonapriso'
                       : 'Modern waiting lounge and reception of Paris 16 Cardiology Clinic in Bonapriso'
                   }
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
                 <div className="absolute top-4 left-4 z-10">
                   <span className="px-3 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 shadow-xs flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <span>
                       {lang === 'fr'
                         ? 'Salle d’Attente & Accueil des Patients'
@@ -2033,6 +2066,8 @@ export default function App() {
                   <img
                     src={siteData.logoUrl}
                     alt={siteData.clinicName[lang]}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-xl bg-white p-1 object-contain shrink-0 shadow-md"
                   />
@@ -2049,9 +2084,8 @@ export default function App() {
 
               <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
                 <div className="space-y-2.5">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0052CC]">
-                    <MedicalLottie variant="heartbeat-pulse" className="w-8 h-8" />
-                    <span>{siteData.sloganPrimary[lang]}</span>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
+                    {siteData.sloganPrimary[lang]}
                   </div>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
                     {lang === 'fr'
@@ -2100,13 +2134,16 @@ export default function App() {
             - Heart Health Tips with direct backlinks to clinic Explorations & Pathologies
            ===================================================================== */}
         {(activePage === 'home' || activePage === 'insights') && (
-          <CardiologyInsightsSection
-            siteData={siteData}
-            lang={lang}
-            onSelectClinicalItem={(item) => setSelectedClinicalItem(item)}
-            onBookWithSubject={(subj) => openBookingWithSubject(subj)}
-            onNavigateToSection={(sec) => navigateToPage(sec)}
-          />
+          <Suspense fallback={<div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pb-20"><div className="h-64 rounded-3xl bg-white border border-slate-200 animate-pulse" /></div>}>
+            <CardiologyInsightsSection
+              siteData={siteData}
+              lang={lang}
+              compact={activePage === 'home'}
+              onSelectClinicalItem={(item) => setSelectedClinicalItem(item)}
+              onBookWithSubject={(subj) => openBookingWithSubject(subj)}
+              onNavigateToSection={(sec) => navigateToPage(sec)}
+            />
+          </Suspense>
         )}
 
         {/* =====================================================================
@@ -2468,11 +2505,13 @@ export default function App() {
                 </h3>
               </div>
 
-              <BonaprisoMap
-                siteData={siteData}
-                lang={lang}
-                onBookClick={() => openBookingWithSubject()}
-              />
+              <Suspense fallback={<div className="h-80 rounded-2xl bg-white border border-slate-200 animate-pulse" />}>
+                <BonaprisoMap
+                  siteData={siteData}
+                  lang={lang}
+                  onBookClick={() => openBookingWithSubject()}
+                />
+              </Suspense>
             </div>
           </section>
         )}
@@ -2843,33 +2882,41 @@ export default function App() {
         <span className="text-sm font-extrabold tracking-wide">Urgence</span>
       </a>
 
-      {/* MODALS */}
-      <AppointmentModal
-        isOpen={appointmentModalOpen}
-        onClose={() => setAppointmentModalOpen(false)}
-        siteData={siteData}
-        lang={lang}
-        preselectedSubject={preselectedSubject}
-      />
+      {/* MODALS (Lazy-loaded on demand) */}
+      <Suspense fallback={null}>
+        {appointmentModalOpen && (
+          <AppointmentModal
+            isOpen={appointmentModalOpen}
+            onClose={() => setAppointmentModalOpen(false)}
+            siteData={siteData}
+            lang={lang}
+            preselectedSubject={preselectedSubject}
+          />
+        )}
 
-      <ClinicalDetailModal
-        selected={selectedClinicalItem}
-        onClose={() => setSelectedClinicalItem(null)}
-        lang={lang}
-        onBookWithSubject={(subj) => openBookingWithSubject(subj)}
-        siteData={siteData}
-        onSelectClinicalItem={(item) => setSelectedClinicalItem(item)}
-      />
+        {selectedClinicalItem && (
+          <ClinicalDetailModal
+            selected={selectedClinicalItem}
+            onClose={() => setSelectedClinicalItem(null)}
+            lang={lang}
+            onBookWithSubject={(subj) => openBookingWithSubject(subj)}
+            siteData={siteData}
+            onSelectClinicalItem={(item) => setSelectedClinicalItem(item)}
+          />
+        )}
 
-      <AdminPortalModal
-        isOpen={adminModalOpen}
-        onClose={() => setAdminModalOpen(false)}
-        siteData={siteData}
-        testimonials={testimonials}
-        lang={lang}
-        onSiteDataUpdated={(updated) => setSiteData(updated)}
-        onTestimonialsUpdated={(updatedList) => setTestimonials(updatedList)}
-      />
+        {adminModalOpen && (
+          <AdminPortalModal
+            isOpen={adminModalOpen}
+            onClose={() => setAdminModalOpen(false)}
+            siteData={siteData}
+            testimonials={testimonials}
+            lang={lang}
+            onSiteDataUpdated={(updated) => setSiteData(updated)}
+            onTestimonialsUpdated={(updatedList) => setTestimonials(updatedList)}
+          />
+        )}
+      </Suspense>
       </div>
     </>
   );

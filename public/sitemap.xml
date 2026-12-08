@@ -3,19 +3,18 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- 1. Page Racine / (Root) -->
+  <!-- 1. Page Accueil (/accueil) -->
   <url>
-    <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
     <image:image>
       <image:loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/og-image.jpg</image:loc>
-      <image:title>Cabinet Médical de Cardiologie Paris 16 — Dr Annick TCHAM, DR MICHEL NLEND, DR ALEX LEFANG Douala Bonapriso</image:title>
+      <image:title>Cabinet Médical de Cardiologie Paris 16 — Dr Annick TCHAM Douala Bonapriso</image:title>
       <image:caption>Cabinet de cardiologie à Douala Bonapriso au Cameroun : consultations, ECG, échocardiographie Doppler, Holter, MAPA et apnée du sommeil.</image:caption>
     </image:image>
     <image:image>
@@ -24,49 +23,30 @@
     </image:image>
   </url>
 
-  <!-- 2. Page Accueil (/accueil) -->
-  <url>
-    <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/accueil" />
-    <image:image>
-      <image:loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/og-image.jpg</image:loc>
-      <image:title>Cabinet Médical de Cardiologie Paris 16 — Dr Annick TCHAM Douala Bonapriso</image:title>
-      <image:caption>Cabinet de cardiologie à Douala Bonapriso au Cameroun : consultations, ECG, échocardiographie Doppler, Holter, MAPA et apnée du sommeil.</image:caption>
-    </image:image>
-  </url>
-
-  <!-- 3. Page À Propos (/a-propos) -->
+  <!-- 2. Page À Propos (/a-propos) -->
   <url>
     <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/a-propos</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/a-propos" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/a-propos" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/a-propos" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/a-propos" />
     <image:image>
-      <image:loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/assets/branding/dr-annick-tcham.png</image:loc>
+      <image:loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/assets/images/dr_annick_tcham_portrait.jpg</image:loc>
       <image:title>Dr Annick TCHAM — Médecin Cardiologue à Douala Cameroun</image:title>
       <image:caption>Portrait professionnel du Dr Annick TCHAM, cardiologue et directrice médicale du Cabinet de Cardiologie Paris 16 à Douala Bonapriso.</image:caption>
     </image:image>
   </url>
 
-  <!-- 4. Page Explorations Cardiologiques (/explorations) -->
+  <!-- 3. Page Explorations Cardiologiques (/explorations) -->
   <url>
     <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/explorations</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/explorations" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/explorations" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/explorations" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/explorations" />
     <image:image>
       <image:loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/assets/images/plateau_technique_epreuve_effort_ecg.jpg</image:loc>
@@ -79,64 +59,48 @@
     </image:image>
   </url>
 
-  <!-- 5. Page Pathologies & Spécialités (/pathologies) -->
+  <!-- 4. Page Pathologies & Spécialités (/pathologies) -->
   <url>
     <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/pathologies</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/pathologies" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/pathologies" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/pathologies" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/pathologies" />
   </url>
 
-  <!-- 6. Page Cardiology Insights / Blog Santé (/actualites-sante) -->
+  <!-- 5. Page Cardiology Insights / Blog Santé (/actualites-sante) -->
   <url>
     <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/actualites-sante</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/actualites-sante" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/actualites-sante" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/actualites-sante" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/actualites-sante" />
   </url>
 
-  <!-- 7. Page Avis Patients (/avis-patients) -->
+  <!-- 6. Page Avis Patients (/avis-patients) -->
   <url>
     <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/avis-patients</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/avis-patients" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/avis-patients" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/avis-patients" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/avis-patients" />
   </url>
 
-  <!-- 8. Page Contact & Plan d'Accès (/contact) -->
+  <!-- 7. Page Contact & Plan d'Accès (/contact) -->
   <url>
     <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/contact</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/contact" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/contact" />
-  </url>
-
-  <!-- 9. Route Alias Prise de Rendez-vous (/rendez-vous) -->
-  <url>
-    <loc>https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/rendez-vous</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/rendez-vous" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/rendez-vous" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/rendez-vous" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cabinetm-dicaldecardiologieparis-16-sigma.vercel.app/rendez-vous" />
   </url>
 
 </urlset>

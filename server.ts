@@ -142,7 +142,45 @@ function saveLocalStore(store: LocalStore) {
 }
 
 const store = loadLocalStore();
-const activeSessions = new Map<string, { username: string; expiresAt: number }>();
+const SESSION_SECRET =
+  process.env.SESSION_SECRET ||
+  crypto
+    .createHash('sha256')
+    .update(`paris16_session_${SANITY_PROJECT_ID}_${process.env.ADMIN_PASSWORD || 'Paris16Cardio2026'}`)
+    .digest('hex');
+
+function createSessionToken(username: string): string {
+  const payload = Buffer.from(
+    JSON.stringify({
+      username,
+      exp: Date.now() + 1000 * 60 * 60 * 12,
+    })
+  ).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifySessionToken(token: string): { username: string; exp: number } | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf-8')) as {
+      username: string;
+      exp: number;
+    };
+    if (!parsed.exp || parsed.exp < Date.now()) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 async function sanityQuery<T = unknown>(groq: string): Promise<T | null> {
   if (!SANITY_PROJECT_ID) return null;
@@ -256,9 +294,8 @@ function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
     return;
   }
   const token = authHeader.slice(7);
-  const session = activeSessions.get(token);
-  if (!session || session.expiresAt < Date.now()) {
-    activeSessions.delete(token);
+  const session = verifySessionToken(token);
+  if (!session) {
     res.status(401).json({ error: 'Session expirée ou invalide. Veuillez vous reconnecter.' });
     return;
   }
@@ -448,11 +485,7 @@ app.post('/api/admin/login', (req: Request, res: Response) => {
     username.toLowerCase() === store.adminCredentials.username.toLowerCase() &&
     inputHash === store.adminCredentials.passwordHash
   ) {
-    const token = crypto.randomBytes(32).toString('hex');
-    activeSessions.set(token, {
-      username: store.adminCredentials.username,
-      expiresAt: Date.now() + 1000 * 60 * 60 * 12, // 12 hours
-    });
+    const token = createSessionToken(store.adminCredentials.username);
     res.json({
       token,
       username: store.adminCredentials.username,

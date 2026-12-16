@@ -15,7 +15,7 @@ export const EQUIPMENT_IMAGES = {
   sleepEditorial: '/assets/images/sleep_apnea_editorial_screening.jpg',
   hypertensionConsult: '/assets/images/hypertension_heart_consultation_1794561611506.jpg',
   clinicInterior: '/assets/images/salle_attente_accueil_paris16.jpg',
-  diagnosticWing: '/assets/images/cardiology_clinic_interior_1794561610577.jpg',
+  diagnosticWing: '/assets/images/consultation_cardiologie_cabinet_reel.jpg',
   clinicSign: '/assets/images/cabinet_cardiologie_paris16_enseigne_exterieure.jpg',
 };
 
@@ -118,10 +118,10 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
       case 'diagnostic-wing':
         return {
           src: EQUIPMENT_IMAGES.diagnosticWing,
-          alt: 'Plateau technique complet et espace de diagnostic cardiologique à Bonapriso',
+          alt: 'Consultation cardiologique et bilan complet au Cabinet Médical de Cardiologie Paris 16 à Bonapriso',
           badge: 'Plateau Technique Unifié',
           sub: 'Bilan complet le même jour',
-          objectPos: 'object-center',
+          objectPos: 'object-[center_35%]',
           icon: Stethoscope,
         };
       case 'clinic-interior':

@@ -48,7 +48,7 @@ export const ExplorationIllustration: React.FC<IllustrationProps> = ({
           alt: 'Boîtier Holter ECG portable réel du Cabinet Médical de Cardiologie Paris 16 (24h–72h)',
           badge: 'Holter ECG 24h–72h',
           sub: 'Enregistreur continu portable',
-          objectPos: 'object-[center_54%]',
+          objectPos: 'object-center',
           icon: HeartPulse,
         };
       case 'mapa':
